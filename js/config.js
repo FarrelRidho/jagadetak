@@ -7,11 +7,11 @@ window.JD_CONFIG = {
 
   // Alamat Web App Google Apps Script (lihat Panduan Pemasangan, Langkah 3).
   // Biarkan kosong ('') bila rekap Google Sheet belum dipasang.
-  sheetUrl: '',
+  sheetUrl: 'https://script.google.com/macros/s/AKfycbwuCrd7s_DZYuGaTs6Mxs5Wan7D0afnvydnExA6-qUZNgQeBEapzMlOCH3IYb-bE1L4/exec',
 
   // Alamat resmi web JagaDetak setelah dipasang di GitHub (lihat Panduan, Langkah 10).
   // Dipakai untuk kode QR dan pesan WA, contoh: 'https://farrelridho.github.io/jagadetak/'
-  alamatWeb: '',
+  alamatWeb: 'https://farrelridho.github.io/jagadetak/',
 
   // Tombol "Kirim via WA" di hasil kalkulator. Sementara dimatikan (false): edukasi dibagikan lewat kode QR.
   // Ubah ke true bila suatu saat ingin dipakai lagi; setiap perangkat tetap perlu mengaktifkannya di Pengaturan.
