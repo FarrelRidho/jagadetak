@@ -1,0 +1,377 @@
+/* JagaDetak – Asah EKG: daftar diagnosis, kasus klinis, dan materi */
+window.EKG_DX = [
+  /* ===== Irama ===== */
+  { id: 'normal', cat: 'irama', name: 'Irama sinus normal', rhythm: { type: 'sinus', rate: 75 }, mon: true,
+    ciri: ['Laju 60–100 x/menit, teratur', 'Gelombang P positif di II, negatif di aVR, selalu diikuti QRS', 'PR 0,12–0,20 detik; QRS &lt;0,12 detik', 'Aksis normal: QRS positif di I dan aVF'],
+    pkm: 'Tidak ada kelainan irama. Tetap nilai ST-T sesuai keluhan.' },
+  { id: 'takisinus', cat: 'irama', name: 'Sinus takikardia', rhythm: { type: 'sinus', rate: 124 }, mon: true,
+    ciri: ['Laju &gt;100 x/menit, teratur', 'Setiap QRS didahului P normal', 'Pada laju tinggi, P bisa menempel di T sebelumnya'],
+    pkm: 'Cari penyebab: demam, nyeri, dehidrasi, anemia, sepsis, tirotoksikosis, emboli paru. Obati penyebabnya, bukan lajunya.' },
+  { id: 'bradisinus', cat: 'irama', name: 'Sinus bradikardia', rhythm: { type: 'sinus', rate: 46 }, mon: true,
+    ciri: ['Laju &lt;60 x/menit, teratur', 'P normal di depan setiap QRS, PR normal'],
+    pkm: 'Bisa normal pada atlet atau saat tidur. Waspadai obat (beta blocker), hipotiroid, iskemia inferior. Rujuk bila bergejala (pusing, sinkop, hipotensi).' },
+  { id: 'af', cat: 'irama', name: 'Fibrilasi atrium (AF)', rhythm: { type: 'af' }, mon: true,
+    ciri: ['Irregularly irregular: jarak R-R tidak teratur tanpa pola', 'Tidak ada gelombang P; garis dasar bergelombang halus (gelombang f), paling jelas di V1', 'QRS sempit'],
+    pkm: 'Nilai stabilitas hemodinamik. Tidak stabil → rujuk segera. Stabil → kendali laju, nilai risiko stroke (CHA₂DS₂-VASc), rujuk untuk antikoagulan.' },
+  { id: 'flutter', cat: 'irama', name: 'Atrial flutter 2:1', rhythm: { type: 'flutter', ratio: 2 }, mon: true,
+    ciri: ['Gelombang flutter gigi gergaji ±300 x/menit, jelas di II, III, aVF', 'Konduksi 2:1 → laju ventrikel ±150 x/menit, teratur', 'Curigai flutter bila takikardia QRS sempit teratur tepat ±150'],
+    pkm: 'Tatalaksana mirip AF. Rujuk untuk kendali laju/irama dan evaluasi antikoagulan; segera bila tidak stabil.' },
+  { id: 'svt', cat: 'irama', name: 'Takikardia supraventrikular (SVT)', rhythm: { type: 'svt', rate: 182 }, mon: true,
+    ciri: ['Takikardia QRS sempit, sangat teratur, 150–250 x/menit', 'Gelombang P tidak terlihat (tersembunyi dalam QRS atau tepat sesudahnya)', 'Mulai dan berhenti mendadak'],
+    pkm: 'Stabil: manuver vagal (Valsalva modifikasi), lalu adenosin bila tersedia sesuai protokol. Tidak stabil → kardioversi/rujuk segera.' },
+  { id: 'vt', cat: 'irama', name: 'Takikardia ventrikel (VT)', rhythm: { type: 'vt', rate: 170 }, mon: true,
+    ciri: ['Takikardia QRS lebar (&gt;0,12 detik), teratur', 'Morfologi QRS seragam (monomorfik)', 'Takikardia QRS lebar dianggap VT sampai terbukti bukan'],
+    pkm: 'Cek nadi! Tanpa nadi → RJP dan defibrilasi. Ada nadi tetapi tidak stabil → kardioversi. Stabil → rujuk segera dengan monitor.' },
+  { id: 'vf', cat: 'irama', name: 'Fibrilasi ventrikel (VF)', rhythm: { type: 'vf' }, mon: true,
+    ciri: ['Gelombang kacau tanpa QRS, P, atau T yang dapat dikenali', 'Amplitudo dan frekuensi tidak beraturan'],
+    pkm: 'Henti jantung. Mulai RJP berkualitas dan defibrilasi secepatnya (irama yang bisa di-shock).' },
+  { id: 'asistol', cat: 'irama', name: 'Asistol', rhythm: { type: 'asistol' }, mon: true,
+    ciri: ['Garis hampir datar tanpa aktivitas listrik', 'Pastikan bukan karena elektroda lepas: cek sadapan lain dan gain'],
+    pkm: 'Henti jantung, irama tidak bisa di-shock. RJP, adrenalin sesuai protokol, cari penyebab reversibel (5H 5T).' },
+  { id: 'avb1', cat: 'irama', name: 'Blok AV derajat 1', rhythm: { type: 'avb1', rate: 72 }, mon: true,
+    ciri: ['PR memanjang &gt;0,20 detik (lebih dari 5 kotak kecil), konstan', 'Setiap P diikuti QRS'],
+    pkm: 'Umumnya jinak. Tinjau obat yang memperlambat konduksi (beta blocker, digoksin, verapamil/diltiazem).' },
+  { id: 'mobitz1', cat: 'irama', name: 'Blok AV derajat 2 Mobitz I (Wenckebach)', rhythm: { type: 'mobitz1' }, mon: true,
+    ciri: ['PR makin panjang dari denyut ke denyut, lalu satu P tidak diikuti QRS', 'Pola berulang; R-R memendek sebelum jeda'],
+    pkm: 'Biasanya di nodus AV dan relatif jinak (sering pada infark inferior atau obat). Pantau; rujuk bila bergejala.' },
+  { id: 'mobitz2', cat: 'irama', name: 'Blok AV derajat 2 Mobitz II', rhythm: { type: 'mobitz2' }, mon: true,
+    ciri: ['PR konstan pada denyut yang dihantarkan', 'Tiba-tiba ada P yang tidak diikuti QRS, tanpa pemanjangan PR sebelumnya'],
+    pkm: 'Berisiko menjadi blok total. Rujuk untuk evaluasi pacu jantung, meskipun pasien tampak stabil.' },
+  { id: 'avb3', cat: 'irama', name: 'Blok AV total (derajat 3)', rhythm: { type: 'avb3', rate: 38 }, mon: true,
+    ciri: ['P dan QRS berjalan sendiri-sendiri (disosiasi AV)', 'Laju atrium lebih cepat daripada ventrikel', 'Irama escape lambat, sering QRS lebar'],
+    pkm: 'Rujuk segera dengan monitor untuk pacu jantung. Atropin sering tidak efektif pada escape QRS lebar.' },
+  { id: 'pvc', cat: 'irama', name: 'Ekstrasistol ventrikel (PVC)', rhythm: { type: 'pvc', rate: 78 }, mon: true,
+    ciri: ['Denyut datang lebih awal, QRS lebar dan aneh, tanpa P di depannya', 'T berlawanan arah dengan QRS', 'Diikuti jeda kompensasi penuh'],
+    pkm: 'Jarang tunggal umumnya jinak. Cari pemicu (kafein, elektrolit, iskemia). Sering, berpasangan, atau disertai keluhan → evaluasi lanjut.' },
+
+  /* ===== Iskemia & infark ===== */
+  { id: 'stemi_ant', cat: 'iskemia', name: 'STEMI anterior', rhythm: { type: 'sinus', rate: 88 }, mods: ['stemi_ant'],
+    ciri: ['Elevasi ST di V1–V4 (paling tinggi V2–V3)', 'T tinggi (hiperakut), R mengecil', 'Depresi ST resiprokal di sadapan inferior'],
+    pkm: 'Oklusi arteri LAD. Rujuk segera ke RS dengan PCI; tatalaksana awal sesuai protokol. Lihat alat Nyeri dada di menu Gawat Darurat.' },
+  { id: 'stemi_inf', cat: 'iskemia', name: 'STEMI inferior', rhythm: { type: 'sinus', rate: 64 }, mods: ['stemi_inf'],
+    ciri: ['Elevasi ST di II, III, aVF (III &gt; II mengarah ke arteri koroner kanan)', 'Depresi ST resiprokal di aVL (dan I)', 'Bisa disertai bradikardia atau blok AV'],
+    pkm: 'Rujuk segera ke RS dengan PCI. Rekam V4R untuk mencari infark ventrikel kanan; bila ada, hindari nitrat (risiko hipotensi berat).' },
+  { id: 'stemi_lat', cat: 'iskemia', name: 'STEMI lateral', rhythm: { type: 'sinus', rate: 82 }, mods: ['stemi_lat'],
+    ciri: ['Elevasi ST di I, aVL, V5, V6', 'Depresi ST resiprokal di III dan aVF'],
+    pkm: 'Oklusi cabang sirkumfleks atau diagonal. Rujuk segera ke RS dengan PCI.' },
+  { id: 'iskemia', cat: 'iskemia', name: 'Depresi ST (iskemia / NSTE-ACS)', rhythm: { type: 'sinus', rate: 92 }, mods: ['iskemia'],
+    ciri: ['Depresi ST horizontal atau downsloping ≥0,5 mm di beberapa sadapan (V4–V6, II, aVF)', 'Elevasi ST di aVR dapat menyertai iskemia luas', 'Tidak ada elevasi ST yang memenuhi kriteria STEMI'],
+    pkm: 'Dengan nyeri dada: curiga NSTE-ACS. Rujuk ke RS untuk troponin serial; segera bila nyeri berlanjut atau tidak stabil.' },
+  { id: 'q_inf', cat: 'iskemia', name: 'Infark lama inferior (Q patologis)', rhythm: { type: 'sinus', rate: 70 }, mods: ['q_inf'],
+    ciri: ['Gelombang Q dalam dan lebar (≥0,04 detik atau &gt;25% tinggi R) di II, III, aVF', 'Inversi T di sadapan yang sama', 'Tanpa elevasi ST akut'],
+    pkm: 'Bekas infark. Pencegahan sekunder (statin, antiplatelet, kendali TD dan gula) dan kontrol rutin.' },
+
+  /* ===== Konduksi & lain-lain ===== */
+  { id: 'rbbb', cat: 'lain', name: 'Right bundle branch block (RBBB)', rhythm: { type: 'sinus', rate: 74 }, mods: ['rbbb'],
+    ciri: ['QRS ≥0,12 detik', 'Pola rSR\' ("telinga kelinci") di V1–V2', 'S lebar dan landai di I, aVL, V6'],
+    pkm: 'Bisa ditemukan pada orang sehat. RBBB baru dengan sesak atau nyeri dada → pikirkan emboli paru atau iskemia.' },
+  { id: 'lbbb', cat: 'lain', name: 'Left bundle branch block (LBBB)', rhythm: { type: 'sinus', rate: 76 }, mods: ['lbbb'],
+    ciri: ['QRS ≥0,12 detik', 'V1: QS atau rS dalam dan lebar', 'I, aVL, V5–V6: R lebar bertakik, tanpa Q', 'ST-T berlawanan arah dengan QRS (diskordan)'],
+    pkm: 'Hampir selalu ada penyakit jantung dasar. LBBB dengan nyeri dada iskemik → tangani seperti kecurigaan infark, rujuk segera.' },
+  { id: 'lvh', cat: 'lain', name: 'Hipertrofi ventrikel kiri (LVH)', rhythm: { type: 'sinus', rate: 72 }, mods: ['lvh'],
+    ciri: ['Voltase tinggi: S V1 + R V5/V6 ≥35 mm (Sokolow-Lyon)', 'Pola strain: depresi ST dan inversi T asimetris di V5–V6, I, aVL'],
+    pkm: 'Sering akibat hipertensi lama. Perketat kendali TD dan hitung risiko kardiovaskular di Kalkulator JagaDetak.' },
+  { id: 'hiperk', cat: 'lain', name: 'Hiperkalemia', rhythm: { type: 'sinus', rate: 70 }, mods: ['hiperk'],
+    ciri: ['T tinggi, runcing, dan sempit (tented), terutama di sadapan prekordial', 'P mendatar; pada kadar lebih tinggi PR memanjang dan QRS melebar'],
+    pkm: 'Waspada pada CKD, DM, pengguna ACE inhibitor/ARB/spironolakton. Periksa kalium segera; perubahan EKG = rujuk segera.' },
+  { id: 'hipok', cat: 'lain', name: 'Hipokalemia', rhythm: { type: 'sinus', rate: 80 }, mods: ['hipok'],
+    ciri: ['T mendatar', 'Gelombang U menonjol (setelah T), jelas di V2–V3', 'Depresi ST ringan'],
+    pkm: 'Sering pada diare/muntah atau diuretik. Periksa dan koreksi kalium; waspadai aritmia.' },
+  { id: 'perikarditis', cat: 'lain', name: 'Perikarditis akut', rhythm: { type: 'sinus', rate: 98 }, mods: ['perikarditis'],
+    ciri: ['Elevasi ST difus, cekung (concave) di banyak sadapan, tidak sesuai satu wilayah arteri', 'Depresi segmen PR; aVR menunjukkan elevasi PR dan depresi ST', 'Tidak ada depresi ST resiprokal (kecuali aVR, V1)'],
+    pkm: 'Nyeri dada tajam, membaik saat duduk condong ke depan. Bedakan dengan STEMI; bila ragu, perlakukan sebagai SKA dan rujuk.' },
+  { id: 'wpw', cat: 'lain', name: 'Pola Wolff-Parkinson-White (WPW)', rhythm: { type: 'sinus', rate: 76, pr: .10 }, mods: ['wpw'],
+    ciri: ['PR pendek &lt;0,12 detik', 'Gelombang delta: awal QRS landai', 'QRS sedikit melebar'],
+    pkm: 'Ada jalur aksesori. AF pada WPW berbahaya: hindari obat penghambat nodus AV (verapamil, diltiazem, digoksin, adenosin). Rujuk ke spesialis jantung.' }
+];
+
+window.EKG_CAT = { irama: 'Irama & aritmia', iskemia: 'Iskemia & infark', lain: 'Konduksi & lain-lain' };
+
+window.EKG_CASES = [
+  { id: 'k1', title: 'Nyeri dada pagi hari', dx: 'stemi_inf',
+    vignette: 'Laki-laki 56 tahun, perokok, hipertensi. Nyeri dada kiri seperti ditekan sejak 1 jam, keringat dingin, mual. TD 100/70 mmHg, nadi 62 x/menit, SpO₂ 96%.',
+    qs: [
+      { q: 'Apa interpretasi EKG ini?', opts: ['STEMI inferior', 'Perikarditis akut', 'Depresi ST (NSTE-ACS)', 'Infark lama inferior'], a: 0,
+        why: 'Elevasi ST di II, III, aVF dengan depresi resiprokal di aVL. Infark lama tidak menunjukkan elevasi ST akut; perikarditis bersifat difus tanpa resiprokal.' },
+      { q: 'Langkah berikut yang paling tepat?', opts: ['Rekam V4R, hindari nitrat bila ada infark ventrikel kanan, rujuk segera ke RS dengan PCI', 'Beri nitrat sublingual berulang sampai nyeri hilang, lalu pulangkan', 'Observasi 6 jam di Puskesmas, ulang EKG', 'Rujuk elektif ke poli jantung'], a: 0,
+        why: 'STEMI inferior dengan TD borderline: cari infark ventrikel kanan (V4R). Nitrat dapat menyebabkan hipotensi berat. Waktu adalah otot: rujuk segera.' }
+    ], link: 'Nyeri dada (HEART/HEAR)' },
+  { id: 'k2', title: 'Berdebar dan lemas', dx: 'af',
+    vignette: 'Perempuan 68 tahun, hipertensi dan DM. Berdebar sejak 2 hari, sesak ringan. TD 128/80 mmHg, nadi tidak teratur ±110 x/menit, sadar baik.',
+    qs: [
+      { q: 'Apa interpretasi EKG ini?', opts: ['Fibrilasi atrium', 'Sinus takikardia', 'Atrial flutter 2:1', 'Ekstrasistol ventrikel'], a: 0,
+        why: 'R-R tidak teratur tanpa pola, tidak ada gelombang P, garis dasar bergelombang halus. Flutter memberi laju teratur dengan gelombang gigi gergaji.' },
+      { q: 'Hal penting yang perlu dinilai selanjutnya?', opts: ['Stabilitas hemodinamik dan risiko stroke (CHA₂DS₂-VASc) untuk keputusan antikoagulan', 'Segera beri adenosin', 'Defibrilasi segera', 'Tidak perlu tindak lanjut karena TD normal'], a: 0,
+        why: 'Pasien stabil. Fokus pada kendali laju dan pencegahan stroke: perempuan, usia 65–74, hipertensi, dan DM membuat skor CHA₂DS₂-VASc tinggi. Rujuk untuk antikoagulan.' }
+    ] },
+  { id: 'k3', title: 'Lemas pada pasien ginjal', dx: 'hiperk',
+    vignette: 'Laki-laki 62 tahun, DM dan penyakit ginjal kronik, minum captopril dan spironolakton. Datang dengan lemas umum sejak kemarin. TD 150/90 mmHg, nadi 70 x/menit.',
+    qs: [
+      { q: 'Apa interpretasi EKG ini?', opts: ['Hiperkalemia', 'STEMI anterior', 'Hipokalemia', 'Irama sinus normal'], a: 0,
+        why: 'T tinggi, runcing, dan sempit di banyak sadapan dengan P mendatar, tanpa elevasi ST sesuai wilayah arteri. Konteks CKD + ACE inhibitor + spironolakton sangat mendukung.' },
+      { q: 'Langkah yang paling tepat?', opts: ['Hentikan obat pemicu, rujuk segera ke IGD RS untuk pemeriksaan kalium dan terapi', 'Tambah dosis spironolakton', 'Jadwalkan cek laboratorium minggu depan', 'Beri kalium oral'], a: 0,
+        why: 'Hiperkalemia dengan perubahan EKG adalah kegawatan karena dapat berlanjut ke aritmia fatal. Jangan menunda.' }
+    ] },
+  { id: 'k4', title: 'Hampir pingsan', dx: 'avb3',
+    vignette: 'Laki-laki 74 tahun, pusing berputar dan hampir pingsan 2 kali hari ini. TD 96/60 mmHg, nadi 38 x/menit teratur, akral hangat.',
+    qs: [
+      { q: 'Apa interpretasi EKG ini?', opts: ['Blok AV total (derajat 3)', 'Sinus bradikardia', 'Blok AV derajat 2 Mobitz I', 'Blok AV derajat 1'], a: 0,
+        why: 'Gelombang P teratur lebih cepat dan berjalan sendiri, QRS lebar lambat tanpa hubungan dengan P (disosiasi AV).' },
+      { q: 'Langkah yang paling tepat?', opts: ['Pasang monitor dan akses IV, rujuk segera untuk pacu jantung', 'Pulangkan dengan edukasi banyak minum', 'Beri beta blocker', 'Observasi di rumah 1 minggu'], a: 0,
+        why: 'Blok AV total bergejala dan hipotensi membutuhkan pacu jantung. Atropin bisa dicoba sesuai protokol, tetapi sering tidak efektif pada escape QRS lebar.' }
+    ] },
+  { id: 'k5', title: 'EKG skrining pasien hipertensi', dx: 'lvh',
+    vignette: 'Perempuan 52 tahun, hipertensi sejak 10 tahun, minum obat tidak teratur. Tanpa keluhan. TD 168/100 mmHg. EKG dilakukan saat skrining PTM.',
+    qs: [
+      { q: 'Apa interpretasi EKG ini?', opts: ['Hipertrofi ventrikel kiri dengan pola strain', 'STEMI lateral', 'Left bundle branch block', 'Depresi ST karena iskemia akut'], a: 0,
+        why: 'Voltase sangat tinggi (S V2 dalam, R V5 tinggi) dengan depresi ST dan inversi T asimetris di sadapan lateral (strain). QRS tidak melebar seperti LBBB.' },
+      { q: 'Tindak lanjut yang paling sesuai?', opts: ['Perketat kendali TD dan kepatuhan obat, hitung risiko kardiovaskular, kontrol PTM rutin', 'Rujuk segera ke RS dengan PCI', 'Hentikan semua obat hipertensi', 'Tidak perlu tindak lanjut'], a: 0,
+        why: 'LVH menandakan kerusakan organ target akibat hipertensi dan meningkatkan risiko kardiovaskular. Hitung risikonya di Kalkulator JagaDetak.' }
+    ], link: 'Kalkulator risiko' }
+];
+
+window.EKG_STEPS = [
+  { t: 'Kalibrasi & kecepatan', d: 'Pastikan pulsa kalibrasi setinggi 10 mm (1 mV) dan kecepatan kertas 25 mm/detik. Satu kotak kecil = 0,04 detik; satu kotak besar = 0,20 detik.', fig: 'calib' },
+  { t: 'Laju', d: 'Irama teratur: 300 ÷ jumlah kotak besar antara dua R, atau 1500 ÷ jumlah kotak kecil. Irama tidak teratur: hitung QRS dalam 6 detik (30 kotak besar) × 10.', fig: 'rate' },
+  { t: 'Irama', d: 'Apakah R-R teratur? Apakah ada P di depan setiap QRS dan QRS sesudah setiap P? P positif di II dan negatif di aVR menandakan irama sinus.', fig: 'rhythm' },
+  { t: 'Aksis', d: 'Lihat QRS di I dan aVF. Keduanya positif: normal. I positif, aVF negatif: deviasi kiri (pastikan dengan II). I negatif, aVF positif: deviasi kanan.', fig: 'axis' },
+  { t: 'Interval', d: 'PR 0,12–0,20 detik (3–5 kotak kecil). QRS &lt;0,12 detik (&lt;3 kotak kecil). QTc normal &lt;0,44 detik (laki-laki) / &lt;0,46 detik (perempuan).', fig: 'interval' },
+  { t: 'Gelombang P & QRS', d: 'Cari pembesaran atrium (P lebar atau tinggi), Q patologis, voltase tinggi (LVH), dan pola bundle branch block.', fig: null },
+  { t: 'Segmen ST & gelombang T', d: 'Elevasi ST di ≥2 sadapan bersebelahan sesuai wilayah arteri = curiga STEMI; cari depresi resiprokal. Perhatikan juga depresi ST, T hiperakut, T runcing, dan inversi T.', fig: null },
+  { t: 'Simpulkan dengan klinis', d: 'Tulis kesimpulan berurutan: irama, laju, aksis, kelainan. Bandingkan dengan EKG lama bila ada, dan selalu kaitkan dengan keluhan pasien.', fig: null }
+];
+
+/* ===== Tambahan: pola menengah & mahir ===== */
+window.EKG_DX.push(
+  { id: 'sinarr', cat: 'irama', name: 'Sinus aritmia', rhythm: { type: 'sinus', rate: 70 }, mon: true,
+    ciri: ['P normal di depan setiap QRS', 'Jarak R-R memanjang dan memendek berirama mengikuti napas', 'Variasi R-R &gt;0,12 detik'],
+    pkm: 'Varian normal, terutama pada anak dan dewasa muda. Tidak perlu terapi.' },
+  { id: 'flutter4', cat: 'irama', name: 'Atrial flutter 4:1', rhythm: { type: 'flutter', ratio: 4 }, mon: true,
+    ciri: ['Gelombang flutter gigi gergaji ±300 x/menit, sangat jelas di II, III, aVF', 'Empat gelombang flutter untuk setiap QRS → laju ventrikel ±75 x/menit', 'Garis dasar tidak pernah datar di antara QRS'],
+    pkm: 'Laju terkendali, tetapi risiko stroke sama seperti AF. Rujuk untuk evaluasi antikoagulan dan kendali irama.' },
+  { id: 'junctional', cat: 'irama', name: 'Irama junctional', rhythm: { type: 'junctional', rate: 48 }, mon: true,
+    ciri: ['QRS sempit, teratur, 40–60 x/menit', 'Tidak ada P di depan QRS; bisa tampak P retrograd (negatif di II) sesudah QRS'],
+    pkm: 'Irama escape dari nodus AV. Cari penyebab: obat (beta blocker, digoksin), iskemia inferior, sick sinus. Rujuk bila bergejala atau hipotensi.' },
+  { id: 'aivr', cat: 'irama', name: 'Accelerated idioventricular rhythm (AIVR)', rhythm: { type: 'aivr', rate: 72 }, mon: true,
+    ciri: ['QRS lebar, teratur, 50–110 x/menit (lebih lambat dari VT)', 'P tidak berhubungan dengan QRS', 'Sering muncul setelah reperfusi koroner'],
+    pkm: 'Umumnya jinak dan sembuh sendiri. Jangan ditekan dengan antiaritmia karena bisa menjadi satu-satunya irama.' },
+  { id: 'bigemini', cat: 'irama', name: 'Bigemini ventrikel', rhythm: { type: 'pvc', rate: 72, every: 2 }, mon: true,
+    ciri: ['Pola berulang: satu denyut sinus normal lalu satu ekstrasistol ventrikel (QRS lebar, prematur)', 'Jeda kompensasi setelah setiap PVC'],
+    pkm: 'Nadi perifer bisa teraba setengahnya. Cari pemicu: elektrolit, iskemia, toksisitas digoksin.' },
+  { id: 'avb21', cat: 'irama', name: 'Blok AV 2:1', rhythm: { type: 'avb21' }, mon: true,
+    ciri: ['Setiap dua P hanya satu yang diikuti QRS', 'PR denyut yang dihantarkan konstan', 'Tidak bisa dibedakan Mobitz I atau II hanya dari strip ini'],
+    pkm: 'Perlakukan sebagai blok derajat tinggi bila QRS lebar atau bergejala. Rujuk untuk evaluasi pacu jantung.' },
+  { id: 'mat', cat: 'irama', name: 'Multifocal atrial tachycardia (MAT)', rhythm: { type: 'mat' }, mon: true,
+    ciri: ['Laju &gt;100 x/menit, tidak teratur', 'Minimal 3 bentuk gelombang P berbeda', 'PR bervariasi; ada garis isoelektrik di antara P (beda dengan AF)'],
+    pkm: 'Hampir selalu terkait penyakit paru berat (PPOK eksaserbasi), hipoksia, atau hipokalemia/hipomagnesemia. Obati penyebab dasarnya.' },
+  { id: 'tdp', cat: 'irama', name: 'Torsades de pointes', rhythm: { type: 'tdp', rate: 230 }, mon: true,
+    ciri: ['Takikardia ventrikel polimorfik sangat cepat', 'Amplitudo QRS membesar-mengecil dan "memutar" mengelilingi garis dasar', 'Sering didahului QT panjang'],
+    pkm: 'Tanpa nadi: RJP dan defibrilasi. Magnesium sulfat IV sesuai protokol. Hentikan obat pemanjang QT, koreksi kalium dan magnesium.' },
+  { id: 'lafb', cat: 'lain', name: 'Deviasi aksis kiri (left anterior fascicular block)', rhythm: { type: 'sinus', rate: 72 }, mods: ['lad'],
+    ciri: ['QRS positif di I, negatif di II dan aVF → aksis kiri (&lt;−45°)', 'qR di I dan aVL, rS di II, III, aVF', 'QRS tidak melebar'],
+    pkm: 'Tidak butuh terapi tersendiri. Cari penyakit jantung dasar (hipertensi, PJK).' },
+  { id: 'rvh', cat: 'lain', name: 'Hipertrofi ventrikel kanan (RVH)', rhythm: { type: 'sinus', rate: 88 }, mods: ['rad'],
+    ciri: ['Aksis kanan: QRS negatif di I, positif di aVF', 'R dominan di V1 (R &gt; S), S dalam di V5–V6', 'Pola strain kanan: depresi ST dan inversi T di V1–V3'],
+    pkm: 'Cari penyebab: PPOK, hipertensi pulmonal, penyakit jantung katup/kongenital. Rujuk untuk ekokardiografi.' },
+  { id: 'p_pulmonale', cat: 'lain', name: 'P pulmonale (pembesaran atrium kanan)', rhythm: { type: 'sinus', rate: 92 }, mods: ['p_pulmonale'],
+    ciri: ['P tinggi dan runcing ≥2,5 mm di II, III, aVF', 'Lebar P normal'],
+    pkm: 'Pikirkan penyakit paru kronik, hipertensi pulmonal, atau stenosis trikuspid.' },
+  { id: 'p_mitrale', cat: 'lain', name: 'P mitrale (pembesaran atrium kiri)', rhythm: { type: 'sinus', rate: 76 }, mods: ['p_mitrale'],
+    ciri: ['P lebar ≥0,12 detik dan bertakik (berpunuk dua) di II', 'Komponen negatif terminal yang dalam di V1'],
+    pkm: 'Pikirkan stenosis mitral, hipertensi lama, atau gagal jantung. Pembesaran atrium kiri meningkatkan risiko AF.' },
+  { id: 'longqt', cat: 'lain', name: 'QT memanjang', rhythm: { type: 'sinus', rate: 66 }, mods: ['longqt'],
+    ciri: ['QT jauh melewati separuh jarak R-R pada laju normal', 'QTc &gt;0,47 detik (laki-laki) / &gt;0,48 detik (perempuan); &gt;0,50 detik risiko tinggi', 'T melebar'],
+    pkm: 'Tinjau obat pemanjang QT (makrolida, kuinolon, antipsikotik, antiemetik), koreksi kalium, magnesium, kalsium. Waspadai torsades.' },
+  { id: 'posterior', cat: 'iskemia', name: 'STEMI posterior', rhythm: { type: 'sinus', rate: 84 }, mods: ['posterior'],
+    ciri: ['Depresi ST horizontal di V1–V3 (cerminan elevasi di dinding posterior)', 'R tinggi dan lebar di V1–V2 dengan T tegak', 'Konfirmasi dengan sadapan posterior V7–V9 (elevasi ST ≥0,5 mm)'],
+    pkm: 'STEMI ekuivalen. Rekam V7–V9 bila bisa, lalu rujuk segera ke RS dengan PCI.' },
+  { id: 'wellens', cat: 'iskemia', name: 'Sindrom Wellens', rhythm: { type: 'sinus', rate: 72 }, mods: ['wellens'],
+    ciri: ['Inversi T dalam dan simetris di V2–V3 (bisa sampai V4–V5)', 'ST hampir isoelektrik, tanpa Q patologis, R prekordial tetap', 'Biasanya tampak saat nyeri dada sudah hilang'],
+    pkm: 'Tanda stenosis kritis LAD proksimal; risiko infark anterior luas. Jangan uji latih beban. Rujuk segera ke RS untuk angiografi.' },
+  { id: 'dewinter', cat: 'iskemia', name: 'Pola de Winter', rhythm: { type: 'sinus', rate: 86 }, mods: ['dewinter'],
+    ciri: ['Depresi ST upsloping 1–3 mm di titik J pada V1–V6', 'T tinggi, simetris, menjulang dari ST yang tertekan', 'Elevasi ST ringan di aVR'],
+    pkm: 'STEMI ekuivalen (oklusi LAD proksimal) walau tanpa elevasi ST klasik. Rujuk segera ke RS dengan PCI.' },
+  { id: 'hiperakut', cat: 'iskemia', name: 'T hiperakut (infark sangat dini)', rhythm: { type: 'sinus', rate: 82 }, mods: ['hiperakut'],
+    ciri: ['T lebar, tinggi, dan bervolume besar dibanding QRS di V2–V4', 'Elevasi ST belum jelas', 'Dapat mendahului elevasi ST dalam hitungan menit'],
+    pkm: 'Dengan nyeri dada khas, ulang EKG tiap 15–30 menit dan bandingkan. Perlakukan sebagai SKA dan rujuk segera.' },
+  { id: 'pe', cat: 'lain', name: 'Emboli paru (pola S1Q3T3)', rhythm: { type: 'sinus', rate: 118 }, mods: ['pe'],
+    ciri: ['Sinus takikardia (temuan tersering)', 'S dalam di I, Q dan inversi T di III (S1Q3T3)', 'Inversi T di V1–V3 (strain ventrikel kanan), kadang RBBB inkomplet', 'EKG normal tidak menyingkirkan emboli paru'],
+    pkm: 'Sesak mendadak, nyeri pleuritik, faktor risiko (pascapersalinan, imobilisasi, operasi). Beri oksigen dan rujuk segera.' },
+  { id: 'hipotermia', cat: 'lain', name: 'Hipotermia (gelombang Osborn)', rhythm: { type: 'sinus', rate: 44 }, mods: ['osborn'],
+    ciri: ['Gelombang J (Osborn): punuk positif di akhir QRS, jelas di V3–V6 dan sadapan inferior', 'Bradikardia, interval memanjang', 'Sering disertai artefak menggigil'],
+    pkm: 'Hangatkan bertahap (pakaian kering, selimut, cairan hangat). Tangani dengan lembut karena jantung mudah VF. Rujuk.' },
+  { id: 'digoksin', cat: 'lain', name: 'Efek digoksin', rhythm: { type: 'af' }, mods: ['digoksin'],
+    ciri: ['Depresi ST melengkung seperti "sendok" (scooped / reverse tick), terutama di sadapan lateral', 'T mendatar, QT memendek', 'Sering pada pasien AF yang mendapat digoksin'],
+    pkm: 'Efek terapeutik, bukan toksisitas. Curigai toksisitas bila mual, muntah, gangguan penglihatan kuning, atau muncul aritmia baru; periksa kadar dan kalium.' },
+  { id: 'efusi', cat: 'lain', name: 'Efusi perikard (low voltage + alternans)', rhythm: { type: 'sinus', rate: 112, alt: true }, mods: ['lowvolt'],
+    ciri: ['Voltase rendah: QRS &lt;5 mm di semua sadapan ekstremitas', 'Electrical alternans: tinggi QRS berselang-seling antardenyut', 'Sinus takikardia'],
+    pkm: 'Curiga efusi perikard besar atau tamponade (hipotensi, JVP meningkat, bunyi jantung menjauh). Rujuk segera untuk ekokardiografi.' },
+  { id: 'reversal', cat: 'lain', name: 'Elektroda lengan kiri-kanan tertukar', rhythm: { type: 'sinus', rate: 74 }, mods: ['reversal'], artefakNote: true,
+    ciri: ['Lead I terbalik: P, QRS, dan T negatif', 'aVR tampak positif, II dan III bertukar', 'Sadapan prekordial (V1–V6) normal: beda dengan dekstrokardia'],
+    pkm: 'Kesalahan teknis. Periksa ulang pemasangan elektroda lengan lalu rekam ulang sebelum menafsirkan.' },
+  { id: 'earlyrepol', cat: 'lain', name: 'Repolarisasi dini (varian normal)', rhythm: { type: 'sinus', rate: 62 }, mods: ['earlyrepol'],
+    ciri: ['Elevasi ST ringan, cekung, di V2–V5', 'Takik atau punuk kecil di titik J (J-notch)', 'T tinggi searah QRS, tanpa depresi ST resiprokal', 'Sering pada laki-laki muda dan atlet'],
+    pkm: 'Varian normal. Bila ada nyeri dada, bandingkan dengan EKG lama dan ulang serial untuk menyingkirkan STEMI.' },
+  { id: 'brugada', cat: 'lain', name: 'Pola Brugada tipe 1', rhythm: { type: 'sinus', rate: 78 }, mods: ['brugada'],
+    ciri: ['Elevasi ST "coved" ≥2 mm di V1–V2 yang turun langsung ke T negatif', 'Gambaran mirip RBBB tidak lengkap di V1', 'Bisa muncul atau memberat saat demam'],
+    pkm: 'Risiko VF dan kematian mendadak, terutama bila ada riwayat sinkop. Turunkan demam, hindari obat pemicu, rujuk ke spesialis jantung.' }
+);
+
+/* Metadata latihan: tingkat (1 dasar, 2 menengah, 3 mahir), aksi singkat, kelompok aksi, aksis, wilayah arteri */
+(function () {
+  var M = {
+    normal: [1, 'rutin', 'Tidak perlu tindakan khusus untuk iramanya', 'Normal'],
+    takisinus: [1, 'sebab', 'Cari dan obati penyebab: demam, nyeri, dehidrasi, sepsis', 'Normal'],
+    bradisinus: [1, 'bradi', 'Tinjau obat; rujuk bila bergejala atau hipotensi', 'Normal'],
+    sinarr: [1, 'rutin', 'Varian normal, tidak perlu terapi'],
+    af: [1, 'af', 'Nilai hemodinamik, kendali laju, hitung CHA₂DS₂-VASc, rujuk untuk antikoagulan'],
+    flutter: [2, 'af', 'Kendali laju dan evaluasi antikoagulan seperti AF'],
+    flutter4: [2, 'af', 'Evaluasi antikoagulan dan kendali irama seperti AF'],
+    svt: [2, 'vagal', 'Manuver vagal, lalu adenosin sesuai protokol bila stabil'],
+    vt: [2, 'vt', 'Cek nadi: tanpa nadi RJP + defibrilasi; ada nadi tidak stabil → kardioversi'],
+    vf: [1, 'henti', 'RJP berkualitas dan defibrilasi secepatnya'],
+    asistol: [1, 'asis', 'RJP dan adrenalin, cari penyebab 5H 5T; tidak di-shock'],
+    avb1: [1, 'obat', 'Umumnya jinak; tinjau obat penghambat nodus AV', 'Normal'],
+    mobitz1: [2, 'pantau', 'Pantau; rujuk bila bergejala'],
+    mobitz2: [2, 'pace', 'Rujuk untuk evaluasi pacu jantung meski stabil'],
+    avb21: [3, 'pace', 'Rujuk untuk evaluasi pacu jantung'],
+    avb3: [2, 'pace', 'Monitor, akses IV, rujuk segera untuk pacu jantung'],
+    pvc: [1, 'pemicu', 'Cari pemicu (kafein, elektrolit, iskemia); jinak bila jarang'],
+    bigemini: [2, 'pemicu', 'Cari pemicu: elektrolit, iskemia, toksisitas digoksin'],
+    junctional: [2, 'bradi', 'Cari penyebab (obat, iskemia); rujuk bila bergejala'],
+    aivr: [3, 'aivr', 'Jangan diberi antiaritmia; umumnya sembuh sendiri'],
+    mat: [3, 'paru', 'Obati penyakit paru dasar, hipoksia, dan elektrolit'],
+    tdp: [3, 'mg', 'Magnesium sulfat IV sesuai protokol; defibrilasi bila tanpa nadi'],
+    stemi_ant: [1, 'stemi', 'Rujuk segera ke RS dengan PCI', null, 'LAD'],
+    stemi_inf: [1, 'stemi', 'Rekam V4R, hindari nitrat bila infark ventrikel kanan, rujuk segera ke RS dengan PCI', null, 'RCA'],
+    stemi_lat: [2, 'stemi', 'Rujuk segera ke RS dengan PCI', null, 'LCX'],
+    posterior: [3, 'stemi', 'Rekam V7–V9 untuk konfirmasi, rujuk segera ke RS dengan PCI', null, 'LCX'],
+    dewinter: [3, 'stemi', 'Perlakukan sebagai STEMI ekuivalen, rujuk segera ke RS dengan PCI', null, 'LAD'],
+    hiperakut: [3, 'hiperakut', 'Ulang EKG tiap 15–30 menit dan rujuk segera sebagai SKA', null, 'LAD'],
+    wellens: [3, 'wellens', 'Jangan uji latih beban; rujuk segera untuk angiografi', null, 'LAD'],
+    iskemia: [2, 'nste', 'Rujuk ke RS untuk troponin serial'],
+    q_inf: [2, 'sekunder', 'Pencegahan sekunder dan kontrol rutin'],
+    rbbb: [2, 'evaluasi', 'Bila baru dengan sesak atau nyeri dada, pikirkan emboli paru atau iskemia'],
+    lbbb: [2, 'lbbb', 'Dengan nyeri dada iskemik, tangani sebagai curiga infark'],
+    lvh: [2, 'td', 'Perketat kendali TD dan hitung risiko kardiovaskular'],
+    rvh: [3, 'paru2', 'Cari penyakit paru atau hipertensi pulmonal, rujuk untuk ekokardiografi', 'Deviasi kanan'],
+    lafb: [2, 'rutin2', 'Tidak butuh terapi khusus; cari penyakit jantung dasar', 'Deviasi kiri'],
+    p_pulmonale: [2, 'paru2', 'Cari penyakit paru kronik atau hipertensi pulmonal'],
+    p_mitrale: [2, 'katup', 'Cari stenosis mitral atau hipertensi lama; waspadai AF'],
+    longqt: [2, 'qt', 'Hentikan obat pemanjang QT dan koreksi elektrolit'],
+    hiperk: [2, 'kalium', 'Periksa kalium segera, hentikan obat pemicu, rujuk', 'Normal'],
+    hipok: [2, 'kalium2', 'Periksa dan koreksi kalium'],
+    perikarditis: [3, 'perik', 'Bedakan dengan STEMI; bila ragu perlakukan sebagai SKA'],
+    wpw: [3, 'wpw', 'Hindari penghambat nodus AV bila terjadi AF; rujuk ke spesialis jantung'],
+    pe: [3, 'pe', 'Beri oksigen dan rujuk segera dengan curiga emboli paru'],
+    hipotermia: [3, 'hangat', 'Hangatkan bertahap, tangani dengan lembut, rujuk'],
+    digoksin: [3, 'dig', 'Efek terapeutik; periksa kadar bila mual, gangguan penglihatan, atau aritmia'],
+    efusi: [3, 'tampon', 'Rujuk segera untuk ekokardiografi (curiga tamponade)'],
+    reversal: [2, 'teknis', 'Periksa pemasangan elektroda dan rekam ulang'],
+    earlyrepol: [3, 'benign', 'Varian normal; bandingkan dengan klinis dan EKG lama'],
+    brugada: [3, 'brugada', 'Turunkan demam, hindari obat pemicu, rujuk ke spesialis jantung']
+  };
+  window.EKG_DX.forEach(function (d) { var m = M[d.id] || [2, d.id, '']; d.lv = m[0]; d.ag = m[1]; d.aksi = m[2]; if (m[3]) d.axis = m[3]; if (m[4]) d.area = m[4]; });
+})();
+window.EKG_LV = { 1: 'Dasar', 2: 'Menengah', 3: 'Mahir' };
+window.EKG_AREA = { LAD: 'LAD (left anterior descending)', RCA: 'Arteri koroner kanan (RCA)', LCX: 'Sirkumfleks (LCx)' };
+
+window.EKG_CASES.push(
+  { id: 'k6', title: 'Nyeri dada yang sudah hilang', dx: 'wellens', lv: 3,
+    vignette: 'Laki-laki 49 tahun, perokok. Dua hari terakhir nyeri dada saat naik tangga, hilang dengan istirahat. Saat diperiksa sudah tidak nyeri. TD 130/80 mmHg, nadi 72 x/menit.',
+    qs: [
+      { q: 'Apa interpretasi EKG ini?', opts: ['Sindrom Wellens', 'Hipertrofi ventrikel kiri dengan strain', 'Repolarisasi dini', 'EKG normal'], a: 0,
+        why: 'Inversi T dalam dan simetris di V2–V3 tanpa Q patologis dan tanpa voltase tinggi, pada pasien yang baru mengalami nyeri dada.' },
+      { q: 'Langkah yang paling tepat?', opts: ['Rujuk segera ke RS untuk angiografi; jangan lakukan uji latih beban', 'Jadwalkan treadmill test minggu depan', 'Pulangkan karena nyeri sudah hilang', 'Beri antasida dan observasi'], a: 0,
+        why: 'Wellens menandakan stenosis kritis LAD proksimal. Uji latih beban dapat memicu infark anterior luas.' }
+    ], link: 'Nyeri dada (HEART/HEAR)' },
+  { id: 'k7', title: 'Sesak setelah melahirkan', dx: 'pe', lv: 3,
+    vignette: 'Perempuan 31 tahun, 10 hari pascapersalinan sesar. Sesak mendadak dan nyeri dada saat menarik napas. Nadi 118 x/menit, RR 26 x/menit, SpO₂ 90%, TD 110/70 mmHg.',
+    qs: [
+      { q: 'Temuan EKG yang paling sesuai dengan kondisi ini?', opts: ['Sinus takikardia dengan S1Q3T3 dan inversi T V1–V3', 'STEMI anterior', 'Perikarditis akut', 'Pola Brugada'], a: 0,
+        why: 'S dalam di I, Q dan T terbalik di III, inversi T di prekordial kanan, dan takikardia: pola strain ventrikel kanan yang mendukung emboli paru.' },
+      { q: 'Langkah yang paling tepat?', opts: ['Oksigen, akses IV, rujuk segera dengan curiga emboli paru', 'Beri nebulisasi bronkodilator lalu pulangkan', 'Observasi 24 jam di Puskesmas', 'Beri antibiotik untuk pneumonia'], a: 0,
+        why: 'Pascapersalinan + sesak mendadak + hipoksia + takikardia = curiga kuat emboli paru. Perlu CT angiografi dan antikoagulan di RS.' }
+    ] },
+  { id: 'k8', title: 'Pingsan saat demam', dx: 'brugada', lv: 3,
+    vignette: 'Laki-laki 28 tahun, demam 39 °C sejak kemarin. Pagi ini pingsan sebentar saat duduk. Kakaknya meninggal mendadak saat tidur di usia 35 tahun.',
+    qs: [
+      { q: 'Apa interpretasi EKG ini?', opts: ['Pola Brugada tipe 1', 'Right bundle branch block', 'STEMI anterior', 'Repolarisasi dini'], a: 0,
+        why: 'Elevasi ST coved di V1–V2 yang turun ke T negatif, dipicu demam, dengan riwayat sinkop dan kematian mendadak di keluarga.' },
+      { q: 'Langkah yang paling tepat?', opts: ['Turunkan demam agresif, pasang monitor, rujuk ke RS dengan layanan jantung', 'Pulangkan dengan parasetamol', 'Beri antiaritmia golongan IC', 'Uji latih beban'], a: 0,
+        why: 'Brugada tipe 1 dengan sinkop berisiko VF. Demam memperberat; obat golongan IC justru dapat memicu. Pasien mungkin butuh ICD.' }
+    ] },
+  { id: 'k9', title: 'Nyeri dada dengan ST "tidak naik"', dx: 'dewinter', lv: 3,
+    vignette: 'Laki-laki 58 tahun, DM. Nyeri dada hebat sejak 40 menit, keringat dingin. TD 140/90 mmHg, nadi 86 x/menit. Petugas menyebut "tidak ada elevasi ST".',
+    qs: [
+      { q: 'Apa interpretasi EKG ini?', opts: ['Pola de Winter (STEMI ekuivalen)', 'Hiperkalemia', 'Depresi ST karena iskemia stabil', 'Repolarisasi dini'], a: 0,
+        why: 'Depresi ST upsloping di titik J dengan T tinggi simetris di V1–V6 dan elevasi ST di aVR: tanda oklusi LAD proksimal.' },
+      { q: 'Langkah yang paling tepat?', opts: ['Tangani sebagai STEMI: rujuk segera ke RS dengan PCI', 'Tunggu hasil troponin 6 jam lagi', 'Pulangkan karena tidak ada elevasi ST', 'Beri kalsium glukonas'], a: 0,
+        why: 'Pola de Winter adalah STEMI ekuivalen. Menunda karena "tidak ada elevasi ST" berbahaya.' }
+    ], link: 'Nyeri dada (HEART/HEAR)' },
+  { id: 'k10', title: 'Lansia mual dan penglihatan kuning', dx: 'digoksin', lv: 3,
+    vignette: 'Perempuan 79 tahun, AF dan gagal jantung, minum digoksin dan furosemid. Tiga hari mual, nafsu makan turun, melihat warna kekuningan. Nadi tidak teratur ±70 x/menit.',
+    qs: [
+      { q: 'Apa yang tampak pada EKG ini?', opts: ['AF dengan depresi ST melengkung (efek digoksin)', 'AF dengan STEMI lateral', 'Sinus ritme dengan iskemia', 'Atrial flutter 4:1'], a: 0,
+        why: 'Irama tidak teratur tanpa P (AF) dengan depresi ST bentuk sendok di sadapan lateral, khas efek digoksin.' },
+      { q: 'Langkah yang paling tepat?', opts: ['Curigai toksisitas digoksin: tunda digoksin, rujuk untuk periksa kadar digoksin dan kalium', 'Naikkan dosis digoksin', 'Tambah furosemid', 'Beri antiemetik dan pulangkan'], a: 0,
+        why: 'Keluhan GI dan gangguan penglihatan pada lansia dengan diuretik (risiko hipokalemia) mengarah ke toksisitas. Efek digoksin di EKG sendiri bukan bukti toksisitas, tetapi klinisnya mencurigakan.' }
+    ] }
+);
+
+/* Gambar materi: panel normal dan abnormal per langkah */
+window.EKG_FIGS = [
+  [{ t: 'Normal: pulsa 10 mm = 1 mV', dx: 'normal', lead: 'II', s: 3 },
+   { t: 'Abnormal: kalibrasi setengah (5 mm/mV)', dx: 'normal', lead: 'II', s: 3, gain: .5, bad: 1, n: 'Pulsa hanya 5 mm, semua gelombang tampak setengahnya. Jangan langsung disebut low voltage.' },
+   { t: 'Abnormal: elektroda lengan tertukar (lead I)', dx: 'reversal', lead: 'I', s: 3, bad: 1, n: 'P, QRS, dan T di lead I terbalik. Periksa pemasangan sebelum menafsirkan.' }],
+  [{ t: 'Bradikardia: R-R ±6,5 kotak besar', dx: { rhythm: { type: 'sinus', rate: 46 } }, atlas: 'bradisinus', lead: 'II', s: 4, bad: 1, n: '300 ÷ 6,5 ≈ 46 x/menit.' },
+   { t: 'Takikardia: R-R ±2 kotak besar', dx: { rhythm: { type: 'sinus', rate: 150 } }, atlas: 'takisinus', lead: 'II', s: 4, bad: 1, n: '300 ÷ 2 = 150 x/menit. Ingat flutter 2:1 bila tepat 150.' },
+   { t: 'Tidak teratur: metode 6 detik', dx: 'af', lead: 'II', s: 6, bad: 1, count6: 1 }],
+  [{ t: 'Normal: irama sinus', dx: 'normal', lead: 'II', s: 4, labels: 1 },
+   { t: 'Abnormal: fibrilasi atrium', dx: 'af', lead: 'II', s: 4, bad: 1, n: 'Tidak ada P, R-R tidak teratur, garis dasar bergelombang.' },
+   { t: 'Abnormal: blok AV total', dx: 'avb3', lead: 'II', s: 5, bad: 1, n: 'P berjalan sendiri lebih cepat; QRS lambat tanpa hubungan dengan P.' },
+   { t: 'Abnormal: irama junctional', dx: 'junctional', lead: 'II', s: 4, bad: 1, n: 'QRS sempit lambat tanpa P di depannya; P retrograd kecil sesudah QRS.' }],
+  [{ t: 'Normal: I positif, aVF positif', dx: 'normal', leads: ['I', 'aVF'], s: 2.5 },
+   { t: 'Deviasi kiri: I positif, aVF negatif', dx: 'lafb', leads: ['I', 'aVF'], s: 2.5, bad: 1, n: 'Cek II: bila negatif, aksis &lt;−30° (patologis), misalnya LAFB.' },
+   { t: 'Deviasi kanan: I negatif, aVF positif', dx: 'rvh', leads: ['I', 'aVF'], s: 2.5, bad: 1, n: 'Pikirkan RVH, emboli paru, PPOK, atau elektroda tertukar.' }],
+  [{ t: 'Normal: PR, QRS, QT', dx: 'normal', lead: 'II', s: 3, mmH: 36, intervals: 1 },
+   { t: 'PR memanjang (blok AV derajat 1)', dx: 'avb1', lead: 'II', s: 3, bad: 1, n: 'PR ±320 ms (8 kotak kecil).' },
+   { t: 'QRS lebar (LBBB, lead V6)', dx: 'lbbb', lead: 'V6', s: 3, bad: 1, n: 'QRS ±150 ms, R lebar bertakik.' },
+   { t: 'QT memanjang', dx: 'longqt', lead: 'II', s: 3, bad: 1, n: 'T berakhir jauh melewati separuh R-R.' }],
+  [{ t: 'Normal: P &amp; QRS', dx: 'normal', leads: ['II', 'V1'], s: 2.5 },
+   { t: 'P pulmonale (II)', dx: 'p_pulmonale', lead: 'II', s: 2.5, bad: 1, n: 'P runcing ≥2,5 mm.' },
+   { t: 'P mitrale (II dan V1)', dx: 'p_mitrale', leads: ['II', 'V1'], s: 2.5, bad: 1, n: 'P lebar berpunuk dua di II; terminal negatif dalam di V1.' },
+   { t: 'Q patologis (III)', dx: 'q_inf', lead: 'III', s: 2.5, bad: 1, n: 'Q dalam dan lebar dengan T terbalik: bekas infark.' },
+   { t: 'LVH: voltase tinggi (V2 dan V5)', dx: 'lvh', leads: ['V2', 'V5'], s: 2.5, bad: 1, mmH: 60, base: .5, n: 'S V2 + R V5 jauh di atas 35 mm, dengan strain di V5.' },
+   { t: 'RBBB: rSR\' di V1', dx: 'rbbb', lead: 'V1', s: 2.5, bad: 1, n: 'Pola "telinga kelinci", QRS ≥120 ms.' }],
+  [{ t: 'Normal: ST isoelektrik, T tegak (V3)', dx: 'normal', lead: 'V3', s: 2.5 },
+   { t: 'Elevasi ST (STEMI anterior, V3)', dx: 'stemi_ant', lead: 'V3', s: 2.5, bad: 1, n: 'ST naik ±4 mm menyatu dengan T.' },
+   { t: 'Depresi ST (iskemia, V5)', dx: 'iskemia', lead: 'V5', s: 2.5, bad: 1, n: 'Depresi horizontal ±2 mm.' },
+   { t: 'T hiperakut (V3)', dx: 'hiperakut', lead: 'V3', s: 2.5, bad: 1, n: 'T besar dan lebar: infark sangat dini.' },
+   { t: 'T runcing (hiperkalemia, V3)', dx: 'hiperk', lead: 'V3', s: 2.5, bad: 1, n: 'T tinggi, sempit, simetris.' },
+   { t: 'Inversi T dalam (Wellens, V2)', dx: 'wellens', lead: 'V2', s: 2.5, bad: 1, n: 'T terbalik simetris: curiga stenosis LAD kritis.' }],
+  [{ t: 'Contoh lengkap', dx: 'stemi_inf', twelve: 1, bad: 1 }]
+];
+window.EKG_CONCL = 'Contoh kesimpulan: <b>Irama sinus, laju ±64 x/menit, aksis normal. PR 160 ms, QRS 90 ms. Elevasi ST di II, III, aVF (III &gt; II) dengan depresi ST resiprokal di aVL dan I. Kesan: STEMI inferior akut, curiga oklusi RCA.</b> Langkah: rekam V4R, hindari nitrat bila ada infark ventrikel kanan, rujuk segera ke RS dengan PCI.';
+
+/* Urutan tampilan & subkelompok di Atlas */
+(function () {
+  var ORDER = [
+    ['Irama sinus', ['normal', 'sinarr', 'takisinus', 'bradisinus']],
+    ['Supraventrikular', ['af', 'flutter', 'flutter4', 'svt', 'mat', 'junctional']],
+    ['Ventrikel', ['pvc', 'bigemini', 'aivr', 'vt', 'tdp']],
+    ['Henti jantung', ['vf', 'asistol']],
+    ['Blok AV', ['avb1', 'mobitz1', 'mobitz2', 'avb21', 'avb3']],
+    ['STEMI', ['stemi_ant', 'stemi_inf', 'stemi_lat', 'posterior']],
+    ['STEMI ekuivalen & tanda dini', ['dewinter', 'hiperakut', 'wellens']],
+    ['Iskemia & infark lama', ['iskemia', 'q_inf']],
+    ['Atrium, aksis & hipertrofi', ['p_pulmonale', 'p_mitrale', 'lafb', 'lvh', 'rvh']],
+    ['Konduksi & repolarisasi', ['rbbb', 'lbbb', 'wpw', 'longqt', 'brugada', 'earlyrepol']],
+    ['Elektrolit & obat', ['hiperk', 'hipok', 'digoksin']],
+    ['Perikardium, paru & lainnya', ['perikarditis', 'efusi', 'pe', 'hipotermia']],
+    ['Teknis', ['reversal']]
+  ], rank = {}, n = 0;
+  ORDER.forEach(function (g) { g[1].forEach(function (id) { rank[id] = { r: n++, sub: g[0] }; }); });
+  window.EKG_DX.forEach(function (d) { var x = rank[d.id] || { r: 999, sub: '' }; d.ord = x.r; d.sub = x.sub; });
+  window.EKG_DX.sort(function (a, b) { return a.ord - b.ord; });
+})();

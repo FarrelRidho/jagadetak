@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JagaDetak – Kalkulator Risiko Kardiovaskular</title>
+<meta name="description" content="Kalkulator risiko kardiovaskular 10 tahun (WHO 2019 Asia Tenggara dan Skor Kardiovaskular Jakarta) untuk tenaga kesehatan Puskesmas Cengkareng.">
+<meta name="claude:search" content="JagaDetak, kalkulator risiko kardiovaskular 10 tahun untuk nakes Puskesmas: mengisi faktor risiko pasien, melihat kategori risiko WHO 2019 dan Skor Kardiovaskular Jakarta, pertimbangan klinis, simulasi, serta edukasi pasien. Tampilan hijau teal, ramah HP dan laptop.">
+<meta name="theme-color" content="#0F766E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="simbar" id="simbar" hidden>SIMULASI mode pasien · Coba: <button type="button" id="simA">Tn. A, 58 th (risiko tinggi)</button><button type="button" id="simB">Ny. B, 63 th (diabetes)</button><button type="button" id="simD">Tn. D, 34 th (usia muda)</button><button type="button" id="simC">Tn. C, 45 th (risiko rendah)</button></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg>
+      <span><b>JagaDetak</b><small id="pkmName">Puskesmas Cengkareng</small></span>
+    </a>
+    <span class="pasien-tag">Materi untuk pasien</span>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="#/" data-nav="home">Beranda</a>
+      <a href="#/kalkulator" data-nav="calc">Kalkulator</a>
+      <a href="#/gawat-darurat" data-nav="gawat-darurat">Gawat Darurat</a>
+      <a href="#/asah-ekg" data-nav="asah-ekg">Asah EKG</a>
+      <a href="#/edukasi" data-nav="edukasi">Edukasi</a>
+      <a href="#/panduan" data-nav="panduan">Panduan</a>
+      <a href="#/tentang" data-nav="tentang">Tentang</a>
+      <a href="#/pengaturan" data-nav="pengaturan">Pengaturan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= BERANDA ================= -->
+<section id="v-home" data-view hidden>
+  <div class="home-hero">
+    <div class="deco" aria-hidden="true">
+      <span class="ring r1"></span><span class="ring r2"></span>
+      <svg class="plus p1" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+      <svg class="plus p2" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+      <svg class="plus p3" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+      <svg class="heart-f" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path pathLength="1" d="M0 80 H330 l18 -10 l14 10 H420 l14 -62 l20 100 l16 -64 l10 26 H640 l18 -12 l14 12 H860 l14 -50 l20 84 l16 -50 l10 16 H1200"/></svg>
+    </div>
+    <div class="hh-text">
+      <span class="eyebrow">Untuk tenaga kesehatan <span data-cfg="puskesmas"></span></span>
+      <h1>Hitung risiko jantung &amp; stroke pasien dalam satu menit.</h1>
+      <p>JagaDetak memperkirakan risiko penyakit kardiovaskular 10 tahun, memberi pertimbangan klinis, dan menyiapkan edukasi yang sesuai untuk pasien.</p>
+      <div class="hh-cta">
+        <a class="btn pri" href="#/kalkulator">Mulai hitung risiko</a>
+        <a class="btn" href="#/edukasi">Lihat edukasi pasien</a>
+      </div>
+      <ul class="hh-badges"><li>WHO 2019 Asia Tenggara</li><li>Skor Kardiovaskular Jakarta</li><li>Semua usia dewasa</li></ul>
+    </div>
+    <div class="hh-demo" aria-hidden="true">
+      <div class="demo-card">
+        <div class="demo-head">Contoh hasil</div>
+        <div class="demo-hero"><small>Risiko 10 tahun</small><b>10–&lt;20%</b><span>RISIKO TINGGI · 16%</span>
+          <div class="scale"><i style="background:#2E7D32"></i><i style="background:#F2D24B"></i><i class="on" style="background:#fff"></i><i style="background:#B4232C"></i><i style="background:#6B0F14"></i></div></div>
+        <div class="demo-row"><span>Skor Kardiovaskular Jakarta</span><b>13 · Tinggi</b></div>
+        <div class="demo-row"><span>Bila berhenti merokok &amp; tensi 130/80</span><b class="g">6,2%</b></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="hsec">Yang bisa dilakukan JagaDetak</h2>
+  <div class="feat">
+    <div class="fc"><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg></span><h3>Hitung risiko</h3><p>WHO 2019 versi lab atau tanpa lab, serta Skor Kardiovaskular Jakarta, dari satu kali isi data. Pasien di bawah 40 tahun memakai Skor Jakarta.</p></div>
+    <div class="fc"><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg></span><h3>Pertimbangan klinis</h3><p>Indikasi statin, target tensi, jadwal nilai ulang, dan kapan merujuk, mengacu WHO HEARTS.</p></div>
+    <div class="fc"><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 8l4 4 3-3 5 6"/></svg></span><h3>Simulasi untuk pasien</h3><p>Tunjukkan berapa risiko turun bila pasien berhenti merokok, tensi atau kolesterol terkendali.</p></div>
+    <div class="fc"><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-4M14 18v3"/></svg></span><h3>Edukasi &amp; QR</h3><p>12 topik dari Kemenkes dan infografis JagaDetak. Pasien memindai QR untuk membaca di rumah.</p></div>
+    <div class="fc"><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12M15 9v12"/></svg></span><h3>Rekap pemantauan</h3><p>Salin hasil ke rekam medis, atau kirim ke rekap Google Sheet Puskesmas setelah pasien setuju.</p></div>
+    <div class="fc"><span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>HP &amp; laptop</h3><p>Tampilan otomatis menyesuaikan layar, nyaman dipakai di HP maupun komputer poli.</p></div>
+  </div>
+  <div class="gd-home">
+    <div><b>Gawat Darurat</b><p>6 alat bantu cepat: nyeri dada (HEART/HEAR), krisis hipertensi, curiga stroke (BE-FAST), NEWS2, ibu hamil/nifas (MEOWS), dan anak (PEWS).</p></div>
+    <a class="btn" href="#/gawat-darurat">Buka Gawat Darurat</a>
+  </div>
+  <div class="ekg-home">
+    <div><b>Asah EKG 🔥</b><p>Latihan EKG untuk dokter: materi, atlas 50 pola, kuis 12 sadapan, monitor irama, dan kasus klinis. Jaga streak dengan 5 soal sehari.</p></div>
+    <a class="btn" href="#/asah-ekg">Mulai latihan</a>
+  </div>
+
+  <h2 class="hsec">Cara pakai</h2>
+  <ol class="how">
+    <li><b>Isi data pasien</b><span>Usia, jenis kelamin, merokok, diabetes, tensi, IMT, dan kolesterol bila ada.</span></li>
+    <li><b>Baca hasil</b><span>Kategori risiko berwarna, perbandingan skor, dan pertimbangan klinis.</span></li>
+    <li><b>Edukasi &amp; catat</b><span>Simulasi bersama pasien, bagikan QR edukasi, lalu salin atau kirim ke rekap.</span></li>
+  </ol>
+
+  <div class="trust">
+    <div><h3>Dasar ilmiah</h3><p>Model WHO CVD Risk 2019 dengan rekalibrasi Asia Tenggara (Kaptoge dkk., 2019) · Skor Kardiovaskular Jakarta (Kusmana, 2002) · WHO HEARTS (2020) · Kemenkes RI: CERDIK, PATUH, PNPK Hipertensi. Menu Gawat Darurat: HEART/HEAR, BE-FAST, NEWS2 (RCP 2017), MEOWS, PEWS Brighton. Asah EKG: EKG sintetis untuk latihan.</p></div>
+    <div><h3>Privasi</h3><p>Perhitungan berjalan di perangkat ini. Data pasien tidak disimpan di web dan hanya dikirim ke rekap bila petugas menekan Kirim.</p></div>
+  </div>
+  <p class="disc" style="margin-top:18px">JagaDetak adalah alat bantu keputusan klinis, bukan pengganti penilaian dokter. <a href="#/tentang">Tentang JagaDetak</a></p>
+</section>
+
+<!-- ================= KALKULATOR ================= -->
+<section id="v-calc" data-view hidden>
+  <div class="grid">
+    <form id="form" class="stack" novalidate autocomplete="off">
+      <div class="card">
+        <h2 class="ih"><span class="hic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>1. Identitas pasien</span></h2>
+        <div class="stack">
+          <label class="f">Nama<input id="nama" name="nama" placeholder="Nama pasien"></label>
+          <div class="row">
+            <label class="f">Tanggal lahir<input id="tgl" name="tgl" type="date"></label>
+            <label class="f">Usia (tahun)<input id="usia" name="usia" type="number" inputmode="numeric" min="18" max="100" placeholder="Otomatis"></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="ih"><span class="hic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg></span><span>2. Faktor risiko</span></h2>
+        <div class="stack">
+          <div class="danger" style="display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);color:var(--ink)">
+            <label class="chk"><input type="checkbox" id="cvd"> <span><b>Sudah pernah</b> serangan jantung / penyakit jantung koroner, stroke, atau penyakit pembuluh darah perifer</span></label>
+          </div>
+          <div><span class="q">Jenis kelamin</span>
+            <div class="seg" role="radiogroup" aria-label="Jenis kelamin">
+              <label><input type="radio" name="sex" value="male"><span>Laki-laki</span></label>
+              <label><input type="radio" name="sex" value="female"><span>Perempuan</span></label>
+            </div></div>
+          <div><span class="q">Status merokok</span>
+            <div class="seg" role="radiogroup" aria-label="Status merokok">
+              <label><input type="radio" name="smoke" value="never"><span>Tidak / berhenti ≥10 th</span></label>
+              <label><input type="radio" name="smoke" value="ex"><span>Berhenti &lt;10 th</span></label>
+              <label><input type="radio" name="smoke" value="current"><span>Perokok aktif</span></label>
+            </div></div>
+          <div><span class="q">Diabetes melitus</span>
+            <div class="seg" role="radiogroup" aria-label="Diabetes">
+              <label><input type="radio" name="dm" value="1"><span>Ya</span></label>
+              <label><input type="radio" name="dm" value="0"><span>Tidak</span></label>
+            </div></div>
+          <div class="row">
+            <label class="f">TD sistolik (mmHg)<input id="sbp" type="number" inputmode="numeric" min="70" max="260" placeholder="Contoh: 140"></label>
+            <label class="f">TD diastolik (mmHg)<input id="dbp" type="number" inputmode="numeric" min="40" max="160" placeholder="Contoh: 90"></label>
+          </div>
+          <div class="row3">
+            <label class="f">BB (kg)<input id="bb" type="number" inputmode="decimal" step="0.1" min="25" max="250"></label>
+            <label class="f">TB (cm)<input id="tb" type="number" inputmode="decimal" step="0.1" min="100" max="220"></label>
+            <div class="f">IMT<div class="calc" id="imt" aria-live="polite">–</div></div>
+          </div>
+          <label class="f">Aktivitas fisik / olahraga per minggu
+            <select id="act">
+              <option value="">Pilih…</option>
+              <option value="none">Tidak ada</option>
+              <option value="low">Ringan (jalan santai, kerja rumah ringan)</option>
+              <option value="medium">Sedang (jalan cepat, bersepeda santai)</option>
+              <option value="high">Berat (lari, senam aerobik, olahraga rutin)</option>
+            </select>
+            <span class="hint">Dipakai untuk Skor Kardiovaskular Jakarta.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="ih"><span class="hic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7l5.7 7.7a7 7 0 1 1-11.4 0z"/></svg></span><span>3. Kolesterol total</span></h2>
+        <span class="q">Ada hasil kolesterol total dalam 6 bulan terakhir?</span>
+        <div class="seg" role="radiogroup" aria-label="Ada hasil kolesterol">
+          <label><input type="radio" name="hasChol" value="1"><span>Ada</span></label>
+          <label><input type="radio" name="hasChol" value="0" checked><span>Belum ada</span></label>
+        </div>
+        <div class="row" id="cholRow" style="margin-top:12px" hidden>
+          <label class="f">Hasil (mg/dL)<input id="chol" type="number" inputmode="numeric" min="80" max="500"></label>
+          <label class="f">Tanggal periksa<input id="cholDate" type="date"></label>
+        </div>
+        <p class="hint" style="margin-top:10px">Bila belum ada, dipakai model WHO tanpa lab (IMT). Hitung ulang saat hasil kolesterol tersedia.</p>
+      </div>
+
+      <div class="card dashed">
+        <h2 class="ih"><span class="hic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span><span>4. Hasil kunjungan sebelumnya <small>(opsional, dari rekam medis)</small></span></h2>
+        <div class="row">
+          <label class="f">Kategori WHO sebelumnya
+            <select id="prevCat"><option value="">Tidak ada / tidak tahu</option></select></label>
+          <label class="f">Bulan pemeriksaan<input id="prevMonth" type="month"></label>
+        </div>
+      </div>
+
+      <div class="btns noprint">
+        <button type="button" class="btn" id="btnReset">Kosongkan</button>
+        <button type="submit" class="btn pri">Hitung risiko</button>
+      </div>
+    </form>
+
+    <aside id="resultCol" aria-live="polite">
+      <div class="card res-empty" id="resEmpty">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg>
+        <p style="margin:0;font-weight:700;color:var(--ink)">Hasil akan tampil di sini</p>
+        <p class="hint" style="margin-top:4px">Isi faktor risiko, lalu tekan <b>Hitung risiko</b>.</p>
+      </div>
+      <div id="res" class="stack" hidden></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= GAWAT DARURAT ================= -->
+<section id="v-gawat-darurat" class="ugd" data-view hidden>
+
+  <div class="ugd-head">
+    <div>
+      <span class="eyebrow-r">GAWAT DARURAT</span>
+      <h1>Alat bantu gawat darurat</h1>
+      <p>Untuk memutuskan seberapa cepat merujuk dan apa yang disiapkan, di UGD, ruang KIA/persalinan, maupun poli. Hasil berubah langsung saat data diisi.</p>
+    </div>
+    <div class="ugd-call">
+      <b>Kontak rujukan</b>
+      <span id="gdKontak">RS rujukan &amp; ambulans: <i>atur di js/config.js (kontakRujukan)</i></span>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="dada" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span><b>Nyeri dada</b><small>Skor HEART / HEAR</small></span></button>
+    <button role="tab" data-tab="ht" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 2.7l5.7 7.7a7 7 0 1 1-11.4 0z"/></svg><span><b>Krisis hipertensi</b><small>Urgensi vs emergensi</small></span></button>
+    <button role="tab" data-tab="stroke" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Curiga stroke</b><small>BE-FAST + jam onset</small></span></button>
+    <button role="tab" data-tab="news" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span><b>Pantau pasien</b><small>NEWS2 dewasa</small></span></button>
+    <button role="tab" data-tab="meows" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8c-3 0-4 3-4 6h2l1 7h2l1-7h2c0-3-1-6-4-6z"/></svg><span><b>Ibu hamil / nifas</b><small>MEOWS</small></span></button>
+    <button role="tab" data-tab="pews" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M7 21v-5l-2-3 4-3h6l4 3-2 3v5"/></svg><span><b>Anak</b><small>PEWS</small></span></button>
+  </div>
+
+  <!-- ============ NYERI DADA ============ -->
+  <section class="grid" data-pane="dada">
+    <form class="stack" id="fDada" autocomplete="off">
+      <div class="card redcard">
+        <h2>1. Tanda bahaya – periksa dulu</h2>
+        <div class="stack">
+          <label class="chk"><input type="checkbox" name="stemi"><span><b>EKG: elevasi ST</b> ≥2 sadapan berdekatan, atau LBBB baru (curiga STEMI)</span></label>
+          <label class="chk"><input type="checkbox" name="unstable"><span><b>Tidak stabil:</b> syok/hipotensi, aritmia berat, sesak berat/edema paru, atau penurunan kesadaran</span></label>
+        </div>
+        <p class="hint" style="margin-top:8px">Bila salah satu dicentang, hasil langsung menjadi rujuk segera, berapa pun skornya.</p>
+      </div>
+
+      <div class="card">
+        <h2>2. Skor HEART</h2>
+        <div class="stack">
+          <div><span class="q">H – Anamnesis nyeri dada</span>
+            <div class="seg v3">
+              <label><input type="radio" name="h" value="0"><span>Sedikit mencurigakan<small>0</small></span></label>
+              <label><input type="radio" name="h" value="1"><span>Cukup mencurigakan<small>1</small></span></label>
+              <label><input type="radio" name="h" value="2"><span>Sangat mencurigakan<small>2</small></span></label>
+            </div>
+            <details class="tip"><summary>Contoh ciri mencurigakan</summary>Nyeri seperti ditekan/diremas di dada kiri atau tengah, menjalar ke lengan kiri, rahang, atau punggung, dipicu aktivitas, disertai keringat dingin, mual, atau sesak. Nyeri tajam, terlokalisasi, berubah dengan posisi/napas, atau bisa ditunjuk satu jari cenderung kurang mencurigakan.</details>
+          </div>
+          <div><span class="q">E – EKG 12 sadapan</span>
+            <div class="seg v3">
+              <label><input type="radio" name="e" value="0"><span>Normal<small>0</small></span></label>
+              <label><input type="radio" name="e" value="1"><span>Gangguan repolarisasi non-spesifik<small>1</small></span></label>
+              <label><input type="radio" name="e" value="2"><span>Depresi ST bermakna<small>2</small></span></label>
+            </div>
+            <p class="hint">Nilai 1: LBBB lama, LVH, irama pacu, perubahan repolarisasi tanpa depresi ST bermakna.</p>
+          </div>
+          <label class="f">A – Usia (tahun)<input name="age" type="number" inputmode="numeric" min="18" max="110" placeholder="Contoh: 56"></label>
+          <div><span class="q">R – Faktor risiko <small class="mut">(centang yang ada)</small></span>
+            <div class="chkgrid">
+              <label class="chk"><input type="checkbox" name="rf" value="ht"><span>Hipertensi</span></label>
+              <label class="chk"><input type="checkbox" name="rf" value="chol"><span>Hiperkolesterolemia</span></label>
+              <label class="chk"><input type="checkbox" name="rf" value="dm"><span>Diabetes melitus</span></label>
+              <label class="chk"><input type="checkbox" name="rf" value="ob"><span>Obesitas (IMT &gt;30)</span></label>
+              <label class="chk"><input type="checkbox" name="rf" value="smk"><span>Merokok (aktif atau berhenti ≤3 bulan)</span></label>
+              <label class="chk"><input type="checkbox" name="rf" value="fam"><span>Riwayat keluarga PJK dini</span></label>
+            </div>
+            <label class="chk athero"><input type="checkbox" name="athero"><span><b>Riwayat penyakit aterosklerosis:</b> serangan jantung, PCI/CABG, stroke/TIA, atau penyakit arteri perifer (langsung nilai 2)</span></label>
+          </div>
+          <div><span class="q">T – Troponin</span>
+            <div class="seg v4">
+              <label><input type="radio" name="t" value="na" checked><span>Tidak diperiksa</span></label>
+              <label><input type="radio" name="t" value="0"><span>≤ batas normal<small>0</small></span></label>
+              <label><input type="radio" name="t" value="1"><span>1–3× batas<small>1</small></span></label>
+              <label><input type="radio" name="t" value="2"><span>&gt;3× batas<small>2</small></span></label>
+            </div>
+            <p class="hint">Bila tidak ada troponin (umum di Puskesmas), dipakai skor HEAR tanpa troponin.</p>
+          </div>
+        </div>
+      </div>
+      <div class="btns"><button type="button" class="btn" data-reset="dada">Kosongkan</button><button type="button" class="btn" data-ex="dada">Isi contoh kasus</button></div>
+    </form>
+    <aside class="res" id="rDada" aria-live="polite"></aside>
+  </section>
+
+  <!-- ============ KRISIS HIPERTENSI ============ -->
+  <section class="grid" data-pane="ht" hidden>
+    <form class="stack" id="fHt" autocomplete="off">
+      <div class="card">
+        <h2>1. Tekanan darah</h2>
+        <div class="row">
+          <label class="f">Sistolik (mmHg)<input name="sbp" type="number" inputmode="numeric" min="60" max="300" placeholder="Contoh: 200"></label>
+          <label class="f">Diastolik (mmHg)<input name="dbp" type="number" inputmode="numeric" min="30" max="200" placeholder="Contoh: 115"></label>
+        </div>
+        <p class="hint" style="margin-top:8px">Ukur ulang setelah pasien duduk tenang 5 menit, dengan manset yang sesuai.</p>
+      </div>
+      <div class="card">
+        <h2>2. Tanda kerusakan organ target akut</h2>
+        <div class="stack">
+          <label class="chk"><input type="checkbox" name="tod" value="Nyeri dada (curiga SKA atau diseksi aorta)"><span><b>Nyeri dada</b> – curiga sindrom koroner akut atau diseksi aorta (nyeri tajam tembus ke punggung)</span></label>
+          <label class="chk"><input type="checkbox" name="tod" value="Sesak / edema paru"><span><b>Sesak napas</b>, ronki basah, atau tanda edema paru</span></label>
+          <label class="chk"><input type="checkbox" name="tod" value="Defisit neurologis / penurunan kesadaran / kejang"><span><b>Defisit neurologis</b>: lemah satu sisi, bicara pelo, penurunan kesadaran, kejang, atau bingung</span></label>
+          <label class="chk"><input type="checkbox" name="tod" value="Nyeri kepala hebat dengan muntah"><span><b>Nyeri kepala hebat</b> mendadak disertai muntah</span></label>
+          <label class="chk"><input type="checkbox" name="tod" value="Gangguan penglihatan mendadak"><span><b>Gangguan penglihatan</b> mendadak (kabur, buta sebagian)</span></label>
+          <label class="chk"><input type="checkbox" name="tod" value="Produksi urin sangat sedikit / urin berdarah"><span><b>Urin</b> sangat sedikit atau berdarah</span></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>3. Keadaan khusus</h2>
+        <label class="chk"><input type="checkbox" name="preg"><span><b>Hamil ≥20 minggu atau nifas</b> – curiga preeklampsia berat / eklampsia</span></label>
+      </div>
+      <div class="btns"><button type="button" class="btn" data-reset="ht">Kosongkan</button><button type="button" class="btn" data-ex="ht">Isi contoh kasus</button></div>
+    </form>
+    <aside class="res" id="rHt" aria-live="polite"></aside>
+  </section>
+
+  <!-- ============ STROKE ============ -->
+  <section class="grid" data-pane="stroke" hidden>
+    <form class="stack" id="fStroke" autocomplete="off">
+      <div class="card">
+        <h2>1. BE-FAST – gejala yang muncul mendadak</h2>
+        <div class="fast">
+          <label><input type="checkbox" name="bf" value="B"><b>B</b><span><strong>Balance</strong>Keseimbangan terganggu, sempoyongan</span></label>
+          <label><input type="checkbox" name="bf" value="E"><b>E</b><span><strong>Eyes</strong>Penglihatan kabur, ganda, atau hilang sebagian</span></label>
+          <label><input type="checkbox" name="bf" value="F"><b>F</b><span><strong>Face</strong>Wajah mencong saat diminta tersenyum</span></label>
+          <label><input type="checkbox" name="bf" value="A"><b>A</b><span><strong>Arm</strong>Lengan/tungkai lemah atau baal satu sisi</span></label>
+          <label><input type="checkbox" name="bf" value="S"><b>S</b><span><strong>Speech</strong>Bicara pelo, sulit bicara, atau tidak mengerti</span></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>2. T – Waktu terakhir terlihat normal</h2>
+        <div class="seg v2" style="margin-bottom:12px">
+          <label><input type="radio" name="tk" value="known" checked><span>Diketahui</span></label>
+          <label><input type="radio" name="tk" value="unknown"><span>Tidak diketahui / bangun tidur dengan gejala</span></label>
+        </div>
+        <div class="row" id="lkwRow">
+          <label class="f">Tanggal<input name="lkwDate" type="date"></label>
+          <label class="f">Jam<input name="lkwTime" type="time"></label>
+        </div>
+        <p class="hint" style="margin-top:8px">Bukan jam pasien tiba, tetapi jam terakhir pasien terlihat normal oleh keluarga/saksi.</p>
+      </div>
+      <div class="card">
+        <h2>3. Cek gula darah sewaktu</h2>
+        <label class="f">GDS (mg/dL)<input name="gds" type="number" inputmode="numeric" min="10" max="900" placeholder="Wajib dicek – menyingkirkan hipoglikemia"></label>
+      </div>
+      <div class="btns"><button type="button" class="btn" data-reset="stroke">Kosongkan</button><button type="button" class="btn" data-ex="stroke">Isi contoh kasus</button></div>
+    </form>
+    <aside class="res" id="rStroke" aria-live="polite"></aside>
+  </section>
+
+  <!-- ============ NEWS2 ============ -->
+  <section class="grid" data-pane="news" hidden>
+    <form class="stack" id="fNews" autocomplete="off">
+      <div class="info">Untuk pasien dewasa (≥16 tahun) yang <b>tidak hamil</b>. Ukur ulang dan catat berkala selama pasien menunggu rujukan atau ambulans.</div>
+      <div class="card">
+        <h2>1. Pernapasan</h2>
+        <div class="stack">
+          <label class="f">Frekuensi napas (x/menit)<input name="rr" type="number" inputmode="numeric" min="0" max="80" placeholder="Contoh: 22"></label>
+          <label class="f">Saturasi oksigen / SpO₂ (%)<input name="spo2" type="number" inputmode="numeric" min="50" max="100" placeholder="Contoh: 94"></label>
+          <div><span class="q">Skala SpO₂</span>
+            <div class="seg v2">
+              <label><input type="radio" name="scale" value="1" checked><span>Skala 1 (standar)</span></label>
+              <label><input type="radio" name="scale" value="2"><span>Skala 2 · PPOK dengan target SpO₂ 88–92%</span></label>
+            </div>
+            <p class="hint">Skala 2 hanya bila dokter menetapkan target 88–92% (gagal napas hiperkapnia).</p>
+          </div>
+          <div><span class="q">Bantuan oksigen</span>
+            <div class="seg v2">
+              <label><input type="radio" name="o2" value="0" checked><span>Udara ruangan</span></label>
+              <label><input type="radio" name="o2" value="1"><span>Memakai oksigen</span></label>
+            </div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>2. Sirkulasi &amp; suhu</h2>
+        <div class="row3">
+          <label class="f">TD sistolik (mmHg)<input name="sbp" type="number" inputmode="numeric" min="40" max="300" placeholder="Contoh: 105"></label>
+          <label class="f">Nadi (x/menit)<input name="hr" type="number" inputmode="numeric" min="20" max="250" placeholder="Contoh: 112"></label>
+          <label class="f">Suhu (°C)<input name="temp" type="number" inputmode="decimal" step="0.1" min="30" max="44" placeholder="Contoh: 38,6"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>3. Kesadaran</h2>
+        <div class="seg v5">
+          <label><input type="radio" name="avpu" value="A"><span>Sadar penuh<small>A</small></span></label>
+          <label><input type="radio" name="avpu" value="C"><span>Bingung baru<small>C</small></span></label>
+          <label><input type="radio" name="avpu" value="V"><span>Respons suara<small>V</small></span></label>
+          <label><input type="radio" name="avpu" value="P"><span>Respons nyeri<small>P</small></span></label>
+          <label><input type="radio" name="avpu" value="U"><span>Tidak respons<small>U</small></span></label>
+        </div>
+      </div>
+      <div class="btns"><button type="button" class="btn" data-reset="news">Kosongkan</button><button type="button" class="btn" data-ex="news">Isi contoh kasus</button></div>
+    </form>
+    <aside class="res" id="rNews" aria-live="polite"></aside>
+  </section>
+
+  <!-- ============ MEOWS ============ -->
+  <section class="grid" data-pane="meows" hidden>
+    <form class="stack" id="fMeows" autocomplete="off">
+      <div class="info">Untuk <b>ibu hamil dan ibu nifas</b>. Batas normal disesuaikan dengan fisiologi kehamilan. Ukur ulang dan catat berkala selama observasi atau menunggu rujukan.</div>
+      <div class="card">
+        <h2>1. Status ibu</h2>
+        <div class="seg v2">
+          <label><input type="radio" name="st" value="hamil" checked><span>Hamil</span></label>
+          <label><input type="radio" name="st" value="nifas"><span>Nifas (≤6 minggu)</span></label>
+        </div>
+      </div>
+      <div class="card redcard">
+        <h2>2. Tanda bahaya – langsung rujuk</h2>
+        <div class="stack">
+          <label class="chk"><input type="checkbox" name="kejang"><span><b>Kejang</b> (curiga eklampsia)</span></label>
+          <label class="chk"><input type="checkbox" name="perdarahan"><span><b>Perdarahan banyak</b> dari jalan lahir</span></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>3. Tanda vital</h2>
+        <div class="stack">
+          <div class="row">
+            <label class="f">TD sistolik (mmHg)<input name="sbp" type="number" inputmode="numeric" min="40" max="300" placeholder="Contoh: 152"></label>
+            <label class="f">TD diastolik (mmHg)<input name="dbp" type="number" inputmode="numeric" min="20" max="200" placeholder="Contoh: 96"></label>
+          </div>
+          <div class="row">
+            <label class="f">Nadi (x/menit)<input name="hr" type="number" inputmode="numeric" min="20" max="250" placeholder="Contoh: 104"></label>
+            <label class="f">Frekuensi napas (x/menit)<input name="rr" type="number" inputmode="numeric" min="0" max="80" placeholder="Contoh: 20"></label>
+          </div>
+          <div class="row">
+            <label class="f">SpO₂ (%)<input name="spo2" type="number" inputmode="numeric" min="50" max="100" placeholder="Contoh: 97"></label>
+            <label class="f">Suhu (°C)<input name="temp" type="number" inputmode="decimal" step="0.1" min="30" max="44" placeholder="Contoh: 37,2"></label>
+          </div>
+          <div><span class="q">Kesadaran</span>
+            <div class="seg v4">
+              <label><input type="radio" name="avpu" value="A"><span>Sadar penuh<small>A</small></span></label>
+              <label><input type="radio" name="avpu" value="V"><span>Respons suara<small>V</small></span></label>
+              <label><input type="radio" name="avpu" value="P"><span>Respons nyeri<small>P</small></span></label>
+              <label><input type="radio" name="avpu" value="U"><span>Tidak respons<small>U</small></span></label>
+            </div></div>
+        </div>
+      </div>
+      <div class="btns"><button type="button" class="btn" data-reset="meows">Kosongkan</button><button type="button" class="btn" data-ex="meows">Isi contoh kasus</button></div>
+    </form>
+    <aside class="res" id="rMeows" aria-live="polite"></aside>
+  </section>
+
+  <!-- ============ PEWS ============ -->
+  <section class="grid" data-pane="pews" hidden>
+    <form class="stack" id="fPews" autocomplete="off">
+      <div class="info">Untuk <b>anak di bawah 16 tahun</b>. Usia 16 tahun ke atas memakai NEWS2. Untuk balita, tetap jalankan alur MTBS.</div>
+      <div class="card redcard">
+        <h2>1. Tanda bahaya umum (MTBS) – langsung rujuk</h2>
+        <div class="chkgrid">
+          <label class="chk"><input type="checkbox" name="tb" value="kejang"><span>Kejang</span></label>
+          <label class="chk"><input type="checkbox" name="tb" value="tidak bisa minum/menyusu"><span>Tidak bisa minum / menyusu</span></label>
+          <label class="chk"><input type="checkbox" name="tb" value="memuntahkan semua"><span>Memuntahkan semua</span></label>
+          <label class="chk"><input type="checkbox" name="tb" value="letargis/tidak sadar"><span>Letargis atau tidak sadar</span></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>2. Kelompok usia</h2>
+        <div class="seg v5">
+          <label><input type="radio" name="ag" value="0"><span>Bayi<small>&lt;1 th</small></span></label>
+          <label><input type="radio" name="ag" value="1"><span>1–2 th<small>&nbsp;</small></span></label>
+          <label><input type="radio" name="ag" value="2"><span>2–5 th<small>&nbsp;</small></span></label>
+          <label><input type="radio" name="ag" value="3"><span>5–12 th<small>&nbsp;</small></span></label>
+          <label><input type="radio" name="ag" value="4"><span>Remaja<small>12–&lt;16 th</small></span></label>
+        </div>
+        <p class="hint" id="pewsNorm" style="margin-top:8px">Pilih usia untuk melihat nadi dan napas normal.</p>
+      </div>
+      <div class="card">
+        <h2>3. Perilaku</h2>
+        <div class="seg v4">
+          <label><input type="radio" name="beh" value="0"><span>Bermain / sesuai<small>0</small></span></label>
+          <label><input type="radio" name="beh" value="1"><span>Tidur<small>1</small></span></label>
+          <label><input type="radio" name="beh" value="2"><span>Rewel / iritabel<small>2</small></span></label>
+          <label><input type="radio" name="beh" value="3"><span>Letargis / bingung / respons nyeri turun<small>3</small></span></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>4. Kardiovaskular</h2>
+        <div class="stack">
+          <div><span class="q">Warna kulit &amp; waktu pengisian kapiler (CRT)</span>
+            <div class="seg v4">
+              <label><input type="radio" name="cv" value="0"><span>Merah muda / CRT 1–2 detik<small>0</small></span></label>
+              <label><input type="radio" name="cv" value="1"><span>Pucat / CRT 3 detik<small>1</small></span></label>
+              <label><input type="radio" name="cv" value="2"><span>Keabuan / CRT 4 detik<small>2</small></span></label>
+              <label><input type="radio" name="cv" value="3"><span>Keabuan &amp; belang / CRT ≥5 detik<small>3</small></span></label>
+            </div></div>
+          <label class="f">Nadi (x/menit)<input name="hr" type="number" inputmode="numeric" min="20" max="260" placeholder="Contoh: 150"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>5. Pernapasan</h2>
+        <div class="stack">
+          <label class="f">Frekuensi napas (x/menit)<input name="rr" type="number" inputmode="numeric" min="0" max="120" placeholder="Contoh: 48"></label>
+          <div><span class="q">Usaha napas</span>
+            <div class="seg v4">
+              <label><input type="radio" name="eff" value="0"><span>Normal, tanpa retraksi<small>0</small></span></label>
+              <label><input type="radio" name="eff" value="1"><span>Memakai otot bantu napas<small>1</small></span></label>
+              <label><input type="radio" name="eff" value="2"><span>Retraksi / tracheal tug<small>2</small></span></label>
+              <label><input type="radio" name="eff" value="3"><span>Retraksi sternum / merintih (grunting)<small>3</small></span></label>
+            </div></div>
+          <div><span class="q">Oksigen</span>
+            <div class="seg v4">
+              <label><input type="radio" name="ox" value="0" checked><span>Tidak<small>0</small></span></label>
+              <label><input type="radio" name="ox" value="1"><span>≥3 L/menit<small>1</small></span></label>
+              <label><input type="radio" name="ox" value="2"><span>≥6 L/menit<small>2</small></span></label>
+              <label><input type="radio" name="ox" value="3"><span>≥8 L/menit<small>3</small></span></label>
+            </div></div>
+          <label class="chk"><input type="checkbox" name="neb"><span>Butuh <b>nebulisasi tiap 15 menit</b> (+2)</span></label>
+        </div>
+      </div>
+      <div class="btns"><button type="button" class="btn" data-reset="pews">Kosongkan</button><button type="button" class="btn" data-ex="pews">Isi contoh kasus</button></div>
+    </form>
+    <aside class="res" id="rPews" aria-live="polite"></aside>
+  </section>
+</section>
+
+<!-- ================= ASAH EKG ================= -->
+<section id="v-asah-ekg" class="ekg" data-view hidden>
+
+  <div class="ekg-head">
+    <div>
+      <span class="eyebrow-e">ASAH EKG</span>
+      <h1>Latihan membaca EKG untuk dokter</h1>
+      <p>Sedikit tiap hari: 5 soal sehari menjaga streak dan menyegarkan kemampuan EKG.</p>
+    </div>
+    <button type="button" class="streak-pill" data-sub="home" aria-label="Lihat progres">
+      <span class="flame" id="hdFlame">🔥</span><b id="hdStreak">0</b><small>hari</small>
+    </button>
+  </div>
+
+  <div class="subtabs" role="tablist">
+    <button data-sub="home" aria-selected="true">Beranda</button>
+    <button data-sub="materi">Materi</button>
+    <button data-sub="atlas">Atlas EKG</button>
+    <button data-sub="kuis">Kuis 12 sadapan</button>
+    <button data-sub="monitor">Monitor irama</button>
+    <button data-sub="kasus">Kasus klinis</button>
+  </div>
+
+  <!-- ===== BERANDA ===== -->
+  <section data-subpane="home">
+    <div class="home-grid">
+      <div class="card streak-card">
+        <div class="sc-top">
+          <div class="sc-flame" id="scFlame">🔥</div>
+          <div><div class="sc-num"><b id="scStreak">0</b> hari beruntun</div><div class="sc-sub" id="scSub">Selesaikan 5 soal hari ini untuk memulai streak.</div></div>
+        </div>
+        <div class="goal">
+          <div class="goal-lbl"><span>Target hari ini</span><b id="goalTxt">0 / 5 soal</b></div>
+          <div class="bar"><i id="goalBar"></i></div>
+        </div>
+        <div class="week" id="week"></div>
+        <button type="button" class="btn pri big" data-daily="1" id="btnDaily">Mulai latihan harian</button>
+        <div class="sc-stats">
+          <div><b id="stXp">0</b><span>XP</span></div>
+          <div><b id="stLv">Pemula</b><span>Level</span></div>
+          <div><b id="stBest">0</b><span>Streak terbaik</span></div>
+          <div><b id="stAcc">–</b><span>Akurasi</span></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h2 class="h2s">Pilih mode latihan</h2>
+          <div class="modes">
+            <button type="button" data-sub="materi"><span class="mi">📘</span><b>Materi</b><small>Sistematika baca EKG 8 langkah</small></button>
+            <button type="button" data-sub="atlas"><span class="mi">🗂️</span><b>Atlas EKG</b><small>50 pola, dasar sampai mahir</small></button>
+            <button type="button" data-sub="kuis"><span class="mi">🧩</span><b>Kuis 12 sadapan</b><small>Tebak diagnosis + pembahasan</small></button>
+            <button type="button" data-sub="monitor"><span class="mi">📟</span><b>Monitor irama</b><small>Kenali aritmia di layar monitor</small></button>
+            <button type="button" data-sub="kasus"><span class="mi">🩺</span><b>Kasus klinis</b><small>Baca EKG lalu ambil keputusan</small></button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="h2s">Kemajuan per topik</h2>
+          <div id="mastery"></div>
+          <div id="weak"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MATERI ===== -->
+  <section data-subpane="materi" hidden>
+    <div class="mat">
+      <ol class="steps" id="steps"></ol>
+      <div class="card mat-body" id="matBody"></div>
+    </div>
+  </section>
+
+  <!-- ===== ATLAS ===== -->
+  <section data-subpane="atlas" hidden>
+    <div class="atlas">
+      <aside class="card atlas-list" id="atlasList"></aside>
+      <div class="stack" id="atlasView"></div>
+    </div>
+  </section>
+
+  <!-- ===== KUIS ===== -->
+  <section data-subpane="kuis" hidden>
+    <div class="qbar">
+      <div class="seg v2 qmode">
+        <label><input type="radio" name="qmode" value="daily" checked><span>Sesi harian (5 soal)</span></label>
+        <label><input type="radio" name="qmode" value="free"><span>Latihan bebas</span></label>
+      </div>
+      <div class="chips qcat" id="qcat" hidden></div>
+    </div>
+    <div id="quiz"></div>
+  </section>
+
+  <!-- ===== MONITOR ===== -->
+  <section data-subpane="monitor" hidden>
+    <div class="qbar">
+      <div class="seg v2 qmode">
+        <label><input type="radio" name="mmode" value="quiz" checked><span>Tebak irama</span></label>
+        <label><input type="radio" name="mmode" value="free"><span>Lihat bebas</span></label>
+      </div>
+      <select id="mSel" class="msel" hidden aria-label="Pilih irama"></select>
+    </div>
+    <div class="monitor">
+      <div class="mon-top"><span>II</span><span class="mon-lbl" id="monLbl">?</span><button type="button" id="monSnd" class="mon-snd" aria-pressed="false">🔇 Suara</button></div>
+      <div class="mon-body">
+        <canvas id="monCv"></canvas>
+        <div class="mon-hr"><small>HR</small><b id="monHr">--</b><span>♥</span></div>
+      </div>
+    </div>
+    <div id="monQ"></div>
+  </section>
+
+  <!-- ===== KASUS ===== -->
+  <section data-subpane="kasus" hidden>
+    <div id="kasus"></div>
+  </section>
+  <p class="cal-note" style="margin-top:18px">Semua EKG di menu ini adalah ilustrasi sintetis untuk latihan, bukan rekaman pasien. Progres tersimpan di perangkat dan browser ini saja.</p>
+</section>
+
+<!-- ================= EDUKASI ================= -->
+<section id="v-edukasi" data-view hidden>
+  <div class="stack">
+    <div class="pasien-hello">
+      <span class="ph-wave" aria-hidden="true">👋</span>
+      <div><h1>Halo, Bapak/Ibu</h1>
+      <p>Materi di bawah ini dipilih oleh petugas <span data-cfg="puskesmas"></span> sesuai kondisi Bapak/Ibu. Silakan dibaca dan ditonton bersama keluarga di rumah.</p></div>
+    </div>
+    <div class="pasien-hasil" id="pasienHasil" hidden></div>
+    <div class="edu-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div><h1 style="font-size:28px;font-weight:800">Edukasi jantung sehat</h1>
+      <p style="margin:4px 0 0;color:var(--mut)">Untuk pasien dan keluarga. Ketuk topik untuk membuka.</p></div>
+      <button class="btn noprint" type="button" id="btnQrEdu">Tampilkan QR halaman ini</button>
+    </div>
+    <div class="danger-band" id="eduDanger"><svg class="band-ecg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 H200 l14 -40 l18 80 l14 -60 l10 20 H420 l12 -30 l16 60 l12 -40 l8 10 H600"/></svg>
+      <span>KENALI TANDA BAHAYA</span>
+      <h2>Nyeri dada lebih dari 20 menit? Segera ke IGD.</h2>
+      <p style="margin:0;opacity:.92">Wajah mencong, bicara pelo, atau lengan/tungkai tiba-tiba lemah – tanda stroke. Segera ke rumah sakit.</p>
+    </div>
+    <div id="suggestBox" hidden>
+      <h2 style="font-size:17px;margin-bottom:10px">Disarankan untuk Bapak/Ibu</h2>
+      <div class="topics" id="topicsSuggest"></div>
+    </div>
+    <h2 style="font-size:17px" id="allTitle">Semua topik</h2>
+    <button class="btn pasien-only" type="button" id="btnMore">Lihat topik lainnya</button>
+    <div class="topics" id="topicsAll"></div>
+    <div class="card pasien-only pasien-save"><b>Simpan agar mudah dibuka lagi</b><p>Biarkan halaman ini tetap terbuka di browser, atau tekan menu ⋮ lalu pilih <b>Tambahkan ke layar utama</b>. Bisa juga dibagikan ke keluarga lewat tombol Bagikan di setiap materi.</p></div>
+  </div>
+</section>
+
+<!-- ================= TOPIK ================= -->
+<section id="v-topik" data-view hidden>
+  <div class="stack" id="topikBody"></div>
+</section>
+
+<!-- ================= PANDUAN ================= -->
+<section id="v-panduan" data-view hidden>
+  <article class="prose">
+    <h1 style="font-size:28px;font-weight:800">Panduan pemakaian untuk nakes</h1>
+    <h2>Siapa yang dinilai?</h2>
+    <p>Pasien usia 40 tahun ke atas, perokok, obesitas, penderita hipertensi atau diabetes, serta yang memiliki keluarga dengan penyakit jantung dini, diabetes, atau penyakit ginjal (WHO HEARTS). Model WHO berlaku untuk usia 40–80 tahun (chart cetak 40–74 tahun). Untuk pasien <b>di bawah 40 tahun</b>, hasil utama memakai <b>Skor Kardiovaskular Jakarta</b> (kohort Indonesia usia 25–64 tahun), ditambah gambaran risiko WHO bila faktor risiko tetap sampai usia 40 tahun. Untuk usia di bawah 40, TD diastolik, IMT, dan aktivitas fisik wajib diisi.</p>
+    <p>Pasien yang <b>sudah</b> memiliki penyakit jantung koroner, stroke, atau penyakit pembuluh darah perifer <b>tidak dihitung</b>: risikonya otomatis sangat tinggi dan tatalaksananya pencegahan sekunder.</p>
+    <h2>Langkah</h2>
+    <ol>
+      <li>Isi identitas (bila akan dikirim ke rekap), lalu faktor risiko.</li>
+      <li>Pilih <b>Ada</b> pada kolesterol bila ada hasil ≤6 bulan. Bila belum, hasil memakai model tanpa lab (IMT).</li>
+      <li>Isi kategori kunjungan sebelumnya bila ada di rekam medis.</li>
+      <li>Tekan <b>Hitung risiko</b>. Baca kategori, pertimbangan klinis, dan edukasi yang disarankan.</li>
+      <li>Gunakan <b>Simulasi</b> untuk menunjukkan ke pasien manfaat mengendalikan faktor risiko.</li>
+      <li><b>Salin hasil</b> ke rekam medis / e-Puskesmas, lalu <b>Kirim ke rekap</b> bila pasien setuju.</li>
+      <li>Tunjukkan <b>kode QR</b> edukasi agar pasien bisa membaca materi di HP sendiri. QR membuka <b>mode pasien</b>: hanya materi yang disarankan dan ringkasan hasil (warna risiko dan 1–3 hal terpenting, tanpa nama dan angka persen) yang tampil, tanpa menu nakes.</li>
+    </ol>
+    <h2>Cara membaca hasil</h2>
+    <table>
+      <tr><th>Kategori WHO</th><th>Pertimbangan klinis (WHO HEARTS)</th></tr>
+      <tr><td><span class="dot" style="background:#2E7D32"></span>&lt;5%</td><td>Konseling gaya hidup (CERDIK). Antihipertensi bila TD menetap ≥140/90.</td></tr>
+      <tr><td><span class="dot" style="background:#F2D24B"></span>5–&lt;10%</td><td>Konseling gaya hidup. Antihipertensi bila TD menetap ≥140/90. Kontrol hingga target tercapai.</td></tr>
+      <tr><td><span class="dot" style="background:#F08A24"></span>10–&lt;20%</td><td>Seperti di atas, kendalikan tensi, gula, dan kolesterol.</td></tr>
+      <tr><td><span class="dot" style="background:#B4232C"></span>≥20%</td><td>Konseling; indikasi statin; pertimbangkan target TD &lt;130/80; rujuk bila risiko tidak turun setelah 6 bulan.</td></tr>
+    </table>
+    <p>Jadwal kontrol tetap mengikuti program PTM/Prolanis Puskesmas (2 minggu bila belum terkontrol, 1 bulan bila terkontrol).</p>
+    <h2>Menu Gawat Darurat</h2>
+    <p>Dipakai saat pasien datang dengan keluhan akut. Pilih alat sesuai kondisi; hasil muncul langsung tanpa menekan tombol.</p>
+    <table>
+      <tr><th>Alat</th><th>Dipakai untuk</th></tr>
+      <tr><td>Nyeri dada (HEART/HEAR)</td><td>Menilai kecurigaan sindrom koroner akut. Tanpa troponin dipakai skor HEAR. EKG curiga STEMI atau pasien tidak stabil langsung rujuk segera.</td></tr>
+      <tr><td>Krisis hipertensi</td><td>TD ≥180 dan/atau ≥110 mmHg: membedakan urgensi (tanpa kerusakan organ target) dan emergensi (rujuk segera). Ada jalur khusus ibu hamil.</td></tr>
+      <tr><td>Curiga stroke (BE-FAST)</td><td>Ceklis gejala, jam terakhir terlihat normal (jendela trombolisis 4,5 jam), dan cek gula darah.</td></tr>
+      <tr><td>NEWS2 dewasa</td><td>Memantau pasien dewasa yang menunggu rujukan; catat pengukuran berkala untuk melihat apakah memburuk.</td></tr>
+      <tr><td>Ibu hamil / nifas (MEOWS)</td><td>Pemantauan ibu dengan warna hijau-kuning-merah; satu merah atau dua kuning = dokter menilai segera.</td></tr>
+      <tr><td>Anak (PEWS)</td><td>Anak &lt;16 tahun; tanda bahaya umum MTBS tetap didahulukan.</td></tr>
+    </table>
+    <p>Tombol <b>Salin ringkasan</b> menyalin hasil untuk ditempel ke rekam medis. Data di menu ini tidak dikirim ke rekap dan hilang saat halaman ditutup.</p>
+
+    <h2>Menu Asah EKG</h2>
+    <p>Sarana latihan membaca EKG untuk dokter. Targetnya 5 soal per hari; bila tercapai, streak harian bertambah.</p>
+    <ul>
+      <li><b>Materi:</b> sistematika membaca EKG 8 langkah, dengan contoh normal dan abnormal.</li>
+      <li><b>Atlas EKG:</b> 50 pola EKG 12 sadapan, dari dasar sampai mahir, lengkap dengan ciri khas dan tindakan di Puskesmas.</li>
+      <li><b>Kuis 12 sadapan:</b> sesi harian atau latihan bebas; pertanyaan interpretasi, laju, aksis, wilayah arteri, dan tatalaksana.</li>
+      <li><b>Monitor irama:</b> mengenali aritmia di layar monitor bergerak.</li>
+      <li><b>Kasus klinis:</b> 10 skenario pasien dengan keputusan klinis.</li>
+    </ul>
+    <p>Klik dua titik pada EKG untuk mengukur jarak (kaliper). Progres tersimpan di perangkat dan browser masing-masing; menghapus data browser akan mengosongkan progres.</p>
+
+    <h2>Contoh kasus latihan</h2>
+    <p>Klik untuk mengisi formulir otomatis dengan pasien fiktif, lalu tekan <b>Hitung risiko</b>.</p>
+    <div class="chips" id="cases"></div>
+    <h2>Catatan</h2>
+    <ul>
+      <li>Persentase dihitung langsung dengan persamaan model WHO 2019 (rekalibrasi Asia Tenggara). Chart cetak memakai nilai tengah tiap kotak, sehingga pada nilai di batas kotak kategori dapat berbeda satu tingkat dengan chart cetak.</li>
+      <li>Skor Kardiovaskular Jakarta disusun dari kohort usia 25–64 tahun; di luar rentang itu hasilnya hanya sebagai pembanding.</li>
+      <li>JagaDetak adalah alat bantu keputusan klinis, bukan pengganti penilaian dokter.</li>
+    </ul>
+  </article>
+</section>
+
+<!-- ================= TENTANG ================= -->
+<section id="v-tentang" data-view hidden>
+  <article class="prose">
+    <h1 style="font-size:28px;font-weight:800">Tentang JagaDetak</h1>
+    <p>JagaDetak adalah kalkulator risiko kardiovaskular 10 tahun untuk tenaga kesehatan <span data-cfg="puskesmas"></span>, dibuat sebagai mini project Program Internsip Dokter Indonesia.</p>
+    <table>
+      <tr><th>Penulis</th><td data-cfg="penulis"></td></tr>
+      <tr><th>Pembimbing</th><td data-cfg="pembimbing"></td></tr>
+      <tr><th>Tempat</th><td data-cfg="puskesmas"></td></tr>
+      <tr><th>Versi</th><td data-cfg="versi"></td></tr>
+    </table>
+    <h2>Privasi</h2>
+    <p>Semua perhitungan berjalan di perangkat ini. JagaDetak tidak menyimpan data pasien. Data hanya dikirim ke rekap Google Sheet Puskesmas bila petugas menekan <b>Kirim ke rekap</b> setelah pasien setuju.</p>
+    <h2>Metode dan sumber</h2>
+    <ol>
+      <li>Kaptoge S, dkk. World Health Organization cardiovascular disease risk charts: revised models to estimate risk in 21 global regions. <i>Lancet Glob Health</i>. 2019;7(10):e1332–45. Koefisien dan parameter rekalibrasi Asia Tenggara dari program resmi penulis (whocvdrisk).</li>
+      <li>WHO. HEARTS technical package for cardiovascular disease management in primary health care: Risk-based CVD management. 2020.</li>
+      <li>Kusmana D. The influence of smoking cessation, regular physical exercise and/or physical activity on survival: a 13 years cohort study of the Indonesian population in Jakarta. <i>Med J Indones</i>. 2002;11(4):230–41 (Skor Kardiovaskular Jakarta, Tabel 5).</li>
+      <li>Kemenkes RI. PNPK Tata Laksana Hipertensi Dewasa. 2021.</li>
+      <li>Kemenkes RI. Perilaku CERDIK dan PATUH; SeGeRa Ke RS. Materi edukasi: Ayo Sehat Kemenkes (ayosehat.kemkes.go.id).</li>
+      <li>PERKI. Panduan Tata Laksana Dislipidemia. 2022.</li>
+    </ol>
+    <p class="warn">JagaDetak adalah alat bantu keputusan klinis, bukan pengganti penilaian dokter.</p>
+  </article>
+</section>
+
+<!-- ================= PENGATURAN ================= -->
+<section id="v-pengaturan" data-view hidden>
+  <div class="prose stack">
+    <h1 style="font-size:28px;font-weight:800">Pengaturan perangkat ini</h1>
+    <p style="margin:0">Pengaturan hanya tersimpan di perangkat ini (tidak menyimpan data pasien).</p>
+    <div class="card stack">
+      <label class="f">Nama petugas (diisi otomatis saat kirim rekap)<input id="setPetugas" placeholder="Contoh: dr. Farrel"></label>
+      <label class="f">Kode akses rekap<input id="setKode" type="password" autocomplete="off" placeholder="Didapat dari penanggung jawab rekap"></label>
+      <p class="hint" style="margin:-4px 0 0">Kode akses adalah kata sandi rekap yang sama dengan <b>KODE_AKSES</b> di skrip Google Sheet. Tanpa kode yang benar, data tidak masuk ke rekap.</p>
+      <label class="chk"><input type="checkbox" id="setWa"> Tampilkan tombol <b>Kirim via WA</b> (WhatsApp di perangkat ini terbuka dengan pesan siap kirim, lalu pilih kontak pasien)</label>
+      <button class="btn pri" type="button" id="btnSaveSet">Simpan pengaturan</button>
+      <p class="hint" id="sheetStatus"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="foot-ecg" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="wrap pasien-foot">
+    <span>Materi dari <span data-cfg="puskesmas"></span> · JagaDetak</span>
+    <span>Bila ada keluhan, segera hubungi Puskesmas atau IGD terdekat. <a href="#/" id="exitPasien">Petugas: keluar dari mode pasien</a></span>
+  </div>
+  <div class="wrap nakes-foot">
+    <span>JagaDetak · <span data-cfg="puskesmas"></span> · Dibuat oleh <span data-cfg="penulis"></span> · Pembimbing: <span data-cfg="pembimbing"></span></span>
+    <span>Alat bantu keputusan klinis, bukan pengganti penilaian dokter.</span>
+  </div>
+</footer>
+
+<div class="modal" id="celebrate" hidden>
+  <div class="modal-box">
+    <div class="cel-flame">🔥</div>
+    <h2 id="celTitle">Streak 1 hari!</h2>
+    <p id="celText">Target hari ini tercapai. Kembali besok untuk menjaga streak.</p>
+    <button type="button" class="btn pri" data-close="1">Lanjut</button>
+  </div>
+</div>
+
+<div class="mbar" id="mbar" hidden><span id="mbarTxt"></span><button type="button" id="mbarGo">Lihat hasil ↓</button></div>
+
+<dialog id="dlg">
+  <div class="dh"><h2 id="dlgTitle">Judul</h2><button type="button" aria-label="Tutup" id="dlgClose">×</button></div>
+  <div class="db" id="dlgBody"></div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/risk.js"></script>
+<script src="js/edukasi.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/app.js"></script>
+<script src="js/gadar.js"></script>
+<script src="js/ekg-engine.js"></script>
+<script src="js/ekg-data.js"></script>
+<script src="js/ekg-app.js"></script>
+</body>
+</html>
