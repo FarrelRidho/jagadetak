@@ -512,5 +512,5 @@
   dada(); ht(); stroke(); news(); meows(); pews();
   window.addEventListener('hashchange', mbar);
   var C = window.JD_CONFIG || {};
-  if (C.kontakRujukan) $('#gdKontak').textContent = C.kontakRujukan;
+
 })();

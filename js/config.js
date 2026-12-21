@@ -13,10 +13,6 @@ window.JD_CONFIG = {
   // Dipakai untuk kode QR dan pesan WA, contoh: 'https://farrelridho.github.io/jagadetak/'
   alamatWeb: '',
 
-  // Kontak rujukan yang tampil di menu Gawat Darurat (RS rujukan, ambulans, nomor telepon).
-  // Contoh: 'RS rujukan: RSUD … (telp …) · Ambulans: …'
-  kontakRujukan: '',
-
   // Tombol "Kirim via WA" di hasil kalkulator. Sementara dimatikan (false): edukasi dibagikan lewat kode QR.
   // Ubah ke true bila suatu saat ingin dipakai lagi; setiap perangkat tetap perlu mengaktifkannya di Pengaturan.
   tombolWA: false,
@@ -29,5 +25,5 @@ window.JD_CONFIG = {
   pembimbing: 'dr. Andriani',
 
   // Versi aplikasi
-  versi: '1.4 (Desember 2026)'
+  versi: '1.4.1 (Desember 2026)'
 };

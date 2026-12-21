@@ -1,5 +1,5 @@
 /* JagaDetak – service worker: aplikasi tetap bisa dipakai tanpa sinyal */
-var CACHE = 'jagadetak-v13';
+var CACHE = 'jagadetak-v14';
 var FILES = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/risk.js', 'js/edukasi.js', 'js/qrcode.js', 'js/app.js', 'js/gadar.js', 'js/ekg-engine.js', 'js/ekg-data.js', 'js/ekg-app.js',
   'fonts/pjs-400.woff2', 'fonts/pjs-600.woff2', 'fonts/pjs-700.woff2', 'fonts/pjs-800.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'manifest.webmanifest',

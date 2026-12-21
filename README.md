@@ -23,7 +23,7 @@ Mini project Program Internsip Dokter Indonesia – dr. Muhamad Farrel Ridho (pe
 3. Unggah **isi** folder ini (bukan foldernya) ke repository tersebut, lalu **Commit changes**.
 4. Settings → Pages → Deploy from a branch → `main` / `(root)` → Save. Tunggu 1–5 menit, buka `https://farrelridho.github.io/jagadetak/`.
 5. Pasang rekap: buat Google Sheet → Extensions → Apps Script → tempel `apps-script/Code.gs` → ganti `KODE_AKSES` → Deploy → Web app (Execute as: Me, Who has access: Anyone) → salin URL.
-6. Di GitHub, buka `js/config.js` → ikon pensil → isi `sheetUrl: 'URL-tadi'` dan `alamatWeb: 'https://farrelridho.github.io/jagadetak/'`, serta `kontakRujukan` (RS rujukan dan ambulans untuk menu Gawat Darurat) → Commit changes.
+6. Di GitHub, buka `js/config.js` → ikon pensil → isi `sheetUrl: 'URL-tadi'` dan `alamatWeb: 'https://farrelridho.github.io/jagadetak/'` → Commit changes.
 7. Portofolio: repository terpisah `farrelridho.github.io` menautkan ke `/jagadetak/`.
 
 Panduan bergambar lengkap ada di halaman Panduan Pemasangan yang dikirim terpisah.
